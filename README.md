@@ -17,7 +17,7 @@ design/              the original design files the site was built from
 ```
 
 The build writes Russian pages to the site root (`index.html`, `classes.html`,
-`tuition.html`, `schedule.html`, `about.html`, `rules.html`, `news.html`) and English pages to `en/`. The
+`tuition.html`, `schedule.html`, `about.html`, `teachers.html`, `rules.html`, `news.html`) and English pages to `en/`. The
 Русский / English switch in the top bar links between the two versions of a page.
 
 To add a news story, add an entry to the `news` list in `src/pages/news.mjs` (both `ru` and

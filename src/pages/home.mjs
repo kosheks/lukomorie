@@ -157,7 +157,7 @@ ${map(t.facts, (f) => `<div><dt>${esc(f.l)}</dt><dd>${esc(f.n)}</dd></div>`)}
 </div>
 </div>
 <p style="margin:0;color:#D7DDD2">${esc(t.dirBio)}</p>
-<a href="${P.to('about', '#teachers')}" class="lk-more" style="color:#F2A93B">${esc(t.dirLink)} →</a>
+<a href="${P.to('teachers')}" class="lk-more" style="color:#F2A93B">${esc(t.dirLink)} →</a>
 </section>
 </div>
 </section>

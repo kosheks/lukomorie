@@ -6,9 +6,9 @@ export const dict = {
   ru: {
     metaTitle: 'Оплата — Лукоморье',
     metaDesc: 'Стоимость занятий в «Лукоморье» на 2026–2027 учебный год: оплата за семестр или за урок, материалы и концерты.',
-    crumbLabel: 'Навигационная цепочка', home: 'Главная', classes: 'Классы',
+    crumbLabel: 'Навигационная цепочка', home: 'Главная', year: '2026–2027 учебный год',
     title: 'Оплата',
-    classesLink: 'Все классы',
+    classesLink: 'Все классы', scheduleLink: 'Расписание',
     feeLead: 'Стоимость одного урока при оплате за семестр или за каждое занятие отдельно.', feeCaption: 'Стоимость занятий',
     fClass: 'Занятие', fSem: 'За семестр', fOne: 'Разово',
     fees: [
@@ -24,9 +24,9 @@ export const dict = {
   en: {
     metaTitle: 'Tuition — Lukomorie',
     metaDesc: 'Lukomorie tuition for the 2026–2027 school year: per semester or per lesson, plus materials and concert fees.',
-    crumbLabel: 'Breadcrumb', home: 'Home', classes: 'Classes',
+    crumbLabel: 'Breadcrumb', home: 'Home', year: '2026–2027 school year',
     title: 'Tuition',
-    classesLink: 'All classes',
+    classesLink: 'All classes', scheduleLink: 'Schedule',
     feeLead: 'Price per lesson, paid for the whole semester or lesson by lesson.', feeCaption: 'Tuition per lesson',
     fClass: 'Class', fSem: 'Per semester', fOne: 'Per lesson',
     fees: [
@@ -45,7 +45,7 @@ export function render(t, lang, P) {
   return `
 <section aria-labelledby="page-title" class="lk-pagehead">
 <div class="lk-wrap">
-<nav aria-label="${esc(t.crumbLabel)}" class="lk-crumbs"><a href="${P.to('home')}">${esc(t.home)}</a> <span aria-hidden="true">/</span> <a href="${P.to('classes')}">${esc(t.classes)}</a> <span aria-hidden="true">/</span> <span aria-current="page">${esc(t.title)}</span></nav>
+<nav aria-label="${esc(t.crumbLabel)}" class="lk-crumbs"><a href="${P.to('home')}">${esc(t.home)}</a> <span aria-hidden="true">/</span> <span>${esc(t.year)}</span> <span aria-hidden="true">/</span> <span aria-current="page">${esc(t.title)}</span></nav>
 <h1 id="page-title">${esc(t.title)}</h1>
 <p class="lk-lead">${esc(t.feeLead)}</p>
 </div>
@@ -78,6 +78,7 @@ ${map(t.extras, (x) => `<li>${esc(x)}</li>`)}
 </ul>
 <div class="lk-actions" style="margin-top:8px;gap:8px 32px">
 <a href="${P.to('rules')}" class="lk-more">${esc(t.rulesLink)} →</a>
+<a href="${P.to('schedule')}" class="lk-more">${esc(t.scheduleLink)} →</a>
 <a href="${P.to('classes')}" class="lk-more">${esc(t.classesLink)} →</a>
 </div>
 </div>

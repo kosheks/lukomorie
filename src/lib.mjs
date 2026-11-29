@@ -11,6 +11,7 @@ export const PAGES = {
   tuition: 'tuition.html',
   schedule: 'schedule.html',
   about: 'about.html',
+  teachers: 'teachers.html',
   rules: 'rules.html',
   news: 'news.html',
 };
@@ -43,15 +44,13 @@ const LOGO = `<svg aria-hidden="true" viewBox="0 0 64 64" width="{s}" height="{s
 export const logo = (size, style = '') => LOGO.replace(/\{s\}/g, size).replace('{st}', style);
 
 const HEADER = {
-  ru: { home: 'Лукоморье — на главную', tagline: 'Детский научно-эстетический центр', nav: 'Основное меню', about: 'О центре', aboutCenter: 'О нашем центре', teachers: 'Наши учителя', classes: 'Классы', allClasses: 'Наши классы', tuition: 'Оплата', schedule: 'Расписание', rules: 'Правила', news: 'Новости', enroll: 'Записаться', menu: 'Меню', langLabel: 'Язык сайта / Site language', skip: 'Перейти к основному содержанию' },
-  en: { home: 'Lukomorie — home', tagline: 'Lukomorie · Children’s Center for Science & the Arts', nav: 'Main menu', about: 'About', aboutCenter: 'About the center', teachers: 'Our teachers', classes: 'Classes', allClasses: 'Our classes', tuition: 'Tuition', schedule: 'Schedule', rules: 'Policies', news: 'News', enroll: 'Enroll', menu: 'Menu', langLabel: 'Язык сайта / Site language', skip: 'Skip to main content' },
+  ru: { home: 'Лукоморье — на главную', tagline: 'Детский научно-эстетический центр', nav: 'Основное меню', about: 'О центре', aboutCenter: 'О нашем центре', teachers: 'Наши учителя', classes: 'Классы', year: '2026–2027 учебный год', tuition: 'Оплата', schedule: 'Расписание', rules: 'Правила', news: 'Новости', enroll: 'Записаться', menu: 'Меню', langLabel: 'Язык сайта / Site language', skip: 'Перейти к основному содержанию' },
+  en: { home: 'Lukomorie — home', tagline: 'Lukomorie · Children’s Center for Science & the Arts', nav: 'Main menu', about: 'About', aboutCenter: 'About the center', teachers: 'Our teachers', classes: 'Classes', year: '2026–2027 school year', tuition: 'Tuition', schedule: 'Schedule', rules: 'Policies', news: 'News', enroll: 'Enroll', menu: 'Menu', langLabel: 'Язык сайта / Site language', skip: 'Skip to main content' },
 };
 
 function header(lang, active, P) {
   const t = HEADER[lang];
   const items = [
-    { key: 'schedule', href: P.to('schedule'), label: t.schedule },
-    { key: 'rules', href: P.to('rules'), label: t.rules },
     { key: 'news', href: P.to('news'), label: t.news },
   ];
   const langLink = (code, label) =>
@@ -87,16 +86,18 @@ ${langLink('en', 'English')}
 <nav aria-label="${esc(t.nav)}">
 <ul class="lk-menu">
 <li class="lk-dropdown">
-<button type="button" class="lk-nav" aria-expanded="false" aria-controls="lk-about-menu"${active === 'about' ? ' data-current' : ''}>${esc(t.about)}<svg aria-hidden="true" class="lk-chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"></path></svg></button>
+<button type="button" class="lk-nav" aria-expanded="false" aria-controls="lk-about-menu"${['about', 'teachers', 'rules'].includes(active) ? ' data-current' : ''}>${esc(t.about)}<svg aria-hidden="true" class="lk-chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"></path></svg></button>
 <ul id="lk-about-menu" class="lk-submenu" hidden>
-<li><a href="${P.to('about')}">${esc(t.aboutCenter)}</a></li>
-<li><a href="${P.to('about', '#teachers')}">${esc(t.teachers)}</a></li>
+<li><a href="${P.to('about')}"${active === 'about' ? ' aria-current="page"' : ''}>${esc(t.aboutCenter)}</a></li>
+<li><a href="${P.to('teachers')}"${active === 'teachers' ? ' aria-current="page"' : ''}>${esc(t.teachers)}</a></li>
+<li><a href="${P.to('rules')}"${active === 'rules' ? ' aria-current="page"' : ''}>${esc(t.rules)}</a></li>
 </ul>
 </li>
+<li><a href="${P.to('classes')}" class="lk-nav"${active === 'classes' ? ' aria-current="page"' : ''}>${esc(t.classes)}</a></li>
 <li class="lk-dropdown">
-<button type="button" class="lk-nav" aria-expanded="false" aria-controls="lk-classes-menu"${active === 'classes' || active === 'tuition' ? ' data-current' : ''}>${esc(t.classes)}<svg aria-hidden="true" class="lk-chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"></path></svg></button>
-<ul id="lk-classes-menu" class="lk-submenu" hidden>
-<li><a href="${P.to('classes')}"${active === 'classes' ? ' aria-current="page"' : ''}>${esc(t.allClasses)}</a></li>
+<button type="button" class="lk-nav" aria-expanded="false" aria-controls="lk-year-menu"${['schedule', 'tuition'].includes(active) ? ' data-current' : ''}>${esc(t.year)}<svg aria-hidden="true" class="lk-chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"></path></svg></button>
+<ul id="lk-year-menu" class="lk-submenu" hidden>
+<li><a href="${P.to('schedule')}"${active === 'schedule' ? ' aria-current="page"' : ''}>${esc(t.schedule)}</a></li>
 <li><a href="${P.to('tuition')}"${active === 'tuition' ? ' aria-current="page"' : ''}>${esc(t.tuition)}</a></li>
 </ul>
 </li>
@@ -111,9 +112,9 @@ ${map(items, (i) => `<li><a href="${i.href}" class="lk-nav"${i.key === active ? 
 
 const FOOTER = {
   ru: { contact: 'Приходите знакомиться', zoom: 'Можно заниматься и онлайн: при необходимости ученик подключается к уроку по Zoom.', theater: '«Театр на крыше»', theaterText: 'Информация о постановках, афиша и заказ билетов.', sections: 'Разделы', legal: 'Детский научно-эстетический центр «Лукоморье»',
-    links: [['О центре', 'about'], ['Классы', 'classes'], ['Оплата', 'tuition'], ['Расписание', 'schedule'], ['Правила', 'rules'], ['Новости', 'news']] },
+    links: [['О центре', 'about'], ['Наши учителя', 'teachers'], ['Правила', 'rules'], ['Классы', 'classes'], ['Расписание', 'schedule'], ['Оплата', 'tuition'], ['Новости', 'news']] },
   en: { contact: 'Come visit', zoom: 'Classes can also be joined online: students can connect to a lesson over Zoom when needed.', theater: 'Theater on the Roof', theaterText: 'Productions, the season poster and ticket orders.', sections: 'Explore', legal: 'Lukomorie Children’s Center for Science & the Arts',
-    links: [['About', 'about'], ['Classes', 'classes'], ['Tuition', 'tuition'], ['Schedule', 'schedule'], ['Policies', 'rules'], ['News', 'news']] },
+    links: [['About', 'about'], ['Our teachers', 'teachers'], ['Policies', 'rules'], ['Classes', 'classes'], ['Schedule', 'schedule'], ['Tuition', 'tuition'], ['News', 'news']] },
 };
 
 function footer(lang, P) {
