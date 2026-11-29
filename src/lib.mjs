@@ -8,6 +8,7 @@ export const map = (list, fn) => list.map(fn).join('\n');
 export const PAGES = {
   home: 'index.html',
   classes: 'classes.html',
+  schedule: 'schedule.html',
   about: 'about.html',
   rules: 'rules.html',
   news: 'news.html',
@@ -34,15 +35,15 @@ const LOGO = `<svg aria-hidden="true" viewBox="0 0 64 64" width="{s}" height="{s
 export const logo = (size, style = '') => LOGO.replace(/\{s\}/g, size).replace('{st}', style);
 
 const HEADER = {
-  ru: { home: 'Лукоморье — на главную', tagline: 'Детский научно-эстетический центр', nav: 'Основное меню', about: 'О центре', aboutCenter: 'О нашем центре', teachers: 'Наши учителя', press: 'О нас пишут', classes: 'Классы', schedule: 'Расписание', rules: 'Правила', media: 'Фото и видео', news: 'Новости', enroll: 'Записаться', langLabel: 'Язык сайта / Site language', skip: 'Перейти к основному содержанию' },
-  en: { home: 'Lukomorie — home', tagline: 'Lukomorie · Children’s Center for Science & the Arts', nav: 'Main menu', about: 'About', aboutCenter: 'About the center', teachers: 'Our teachers', press: 'In the press', classes: 'Classes', schedule: 'Schedule', rules: 'Policies', media: 'Photo & video', news: 'News', enroll: 'Enroll', langLabel: 'Язык сайта / Site language', skip: 'Skip to main content' },
+  ru: { home: 'Лукоморье — на главную', tagline: 'Детский научно-эстетический центр', nav: 'Основное меню', about: 'О центре', aboutCenter: 'О нашем центре', teachers: 'Наши учителя', press: 'О нас пишут', classes: 'Классы', schedule: 'Расписание', rules: 'Правила', media: 'Фото и видео', news: 'Новости', enroll: 'Записаться', menu: 'Меню', langLabel: 'Язык сайта / Site language', skip: 'Перейти к основному содержанию' },
+  en: { home: 'Lukomorie — home', tagline: 'Lukomorie · Children’s Center for Science & the Arts', nav: 'Main menu', about: 'About', aboutCenter: 'About the center', teachers: 'Our teachers', press: 'In the press', classes: 'Classes', schedule: 'Schedule', rules: 'Policies', media: 'Photo & video', news: 'News', enroll: 'Enroll', menu: 'Menu', langLabel: 'Язык сайта / Site language', skip: 'Skip to main content' },
 };
 
 function header(lang, active, P) {
   const t = HEADER[lang];
   const items = [
     { key: 'classes', href: P.to('classes'), label: t.classes },
-    { key: 'schedule', href: P.to('classes', '#schedule'), label: t.schedule },
+    { key: 'schedule', href: P.to('schedule'), label: t.schedule },
     { key: 'rules', href: P.to('rules'), label: t.rules },
     { key: 'media', href: P.to('news', '#media'), label: t.media },
     { key: 'news', href: P.to('news'), label: t.news },
@@ -68,12 +69,15 @@ ${langLink('en', 'English')}
 </div>
 <div class="lk-wrap lk-header-main">
 <a href="${P.to('home')}" aria-label="${esc(t.home)}" class="lk-brand">
-${logo(56)}
-<span class="lk-brand-text">
-<span lang="ru" class="lk-wordmark">Лукоморье</span>
+<img src="${P.asset('logo.png')}" alt="Лукоморье" width="250" height="54" class="lk-logo">
 <span class="lk-tagline">${esc(t.tagline)}</span>
-</span>
 </a>
+<button type="button" class="lk-burger" aria-expanded="false" aria-controls="lk-navpanel">
+<svg aria-hidden="true" class="lk-icon-open" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"></path></svg>
+<svg aria-hidden="true" class="lk-icon-close" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"></path></svg>
+<span>${esc(t.menu)}</span>
+</button>
+<div id="lk-navpanel" class="lk-navpanel">
 <nav aria-label="${esc(t.nav)}">
 <ul class="lk-menu">
 <li class="lk-dropdown">
@@ -89,14 +93,15 @@ ${map(items, (i) => `<li><a href="${i.href}" class="lk-nav"${i.key === active ? 
 </nav>
 <a href="${ENROLL}" class="lk-enroll">${esc(t.enroll)}</a>
 </div>
+</div>
 </header>`;
 }
 
 const FOOTER = {
   ru: { contact: 'Контакты', theater: '«Театр на крыше»', theaterText: 'Информация о постановках, афиша и заказ билетов.', director: 'Людмила Старобинец', directorText: 'Директор и творческий руководитель научно-эстетического центра «Лукоморье».', sections: 'Разделы', legal: 'Детский научно-эстетический центр «Лукоморье»',
-    links: [['О центре', 'about'], ['Классы', 'classes'], ['Расписание', 'classes', '#schedule'], ['Правила', 'rules'], ['Фото и видео', 'news', '#media'], ['Новости', 'news']] },
+    links: [['О центре', 'about'], ['Классы', 'classes'], ['Расписание', 'schedule'], ['Правила', 'rules'], ['Фото и видео', 'news', '#media'], ['Новости', 'news']] },
   en: { contact: 'Contact', theater: 'Theater on the Roof', theaterText: 'Productions, the season poster and ticket orders.', director: 'Lyudmila Starobinets', directorText: 'Director and artistic leader of the Lukomorie Children’s Center for Science & the Arts.', sections: 'Explore', legal: 'Lukomorie Children’s Center for Science & the Arts',
-    links: [['About', 'about'], ['Classes', 'classes'], ['Schedule', 'classes', '#schedule'], ['Policies', 'rules'], ['Photo & video', 'news', '#media'], ['News', 'news']] },
+    links: [['About', 'about'], ['Classes', 'classes'], ['Schedule', 'schedule'], ['Policies', 'rules'], ['Photo & video', 'news', '#media'], ['News', 'news']] },
 };
 
 function footer(lang, P) {
@@ -149,10 +154,11 @@ export function layout({ lang, page, title, description, body }) {
 <meta name="description" content="${esc(description)}">
 <link rel="alternate" hreflang="ru" href="${ruHref}">
 <link rel="alternate" hreflang="en" href="${enHref}">
+<script>document.documentElement.classList.add('js')</script>
 <link rel="icon" href="${P.asset('favicon.svg')}" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&amp;family=Kurale&amp;family=Ruslan+Display&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&amp;family=Merriweather:wght@400;700&amp;family=Ruslan+Display&amp;display=swap" rel="stylesheet">
 <link rel="stylesheet" href="${P.asset('site.css')}">
 <script src="${P.asset('site.js')}" defer></script>
 </head>

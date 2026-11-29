@@ -7,6 +7,26 @@
   // Controls that only make sense with JavaScript are shipped hidden.
   document.querySelectorAll('.lk-js-only').forEach(function (el) { el.hidden = false; });
 
+  // Hamburger: on narrow screens the nav and Enroll button sit in a panel
+  // that is collapsed until the Menu button opens it (see site.css).
+  var burger = document.querySelector('.lk-burger');
+  var panel = document.getElementById('lk-navpanel');
+  if (burger && panel) {
+    var setMenu = function (open) {
+      burger.setAttribute('aria-expanded', String(open));
+      panel.classList.toggle('is-open', open);
+    };
+    burger.addEventListener('click', function () {
+      setMenu(burger.getAttribute('aria-expanded') !== 'true');
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && burger.getAttribute('aria-expanded') === 'true' && getComputedStyle(burger).display !== 'none') {
+        setMenu(false);
+        burger.focus();
+      }
+    });
+  }
+
   // About dropdown in the header.
   var aboutBtn = document.querySelector('[aria-controls="lk-about-menu"]');
   var aboutMenu = document.getElementById('lk-about-menu');

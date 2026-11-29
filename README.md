@@ -17,7 +17,7 @@ design/              the original design files the site was built from
 ```
 
 The build writes Russian pages to the site root (`index.html`, `classes.html`,
-`about.html`, `rules.html`, `news.html`) and English pages to `en/`. The
+`schedule.html`, `about.html`, `rules.html`, `news.html`) and English pages to `en/`. The
 Русский / English switch in the top bar links between the two versions of a page.
 
 To change any text, edit the `ru` or `en` block at the top of the page's file in
@@ -41,14 +41,20 @@ npm run serve
 every push to `main`. To turn it on, open the repository's **Settings → Pages** and set
 **Source** to **GitHub Actions**.
 
+## Typography
+
+- Headlines: Merriweather (bold), section headings 34px / 42px. A metric-matched
+  "Merriweather Fallback" built on Times New Roman keeps headings the same size while the font loads.
+- Body copy: Golos Text, 18px / 30px.
+- Logo: `src/assets/logo.png`.
+
 ## Interactivity
 
-`assets/site.js` adds the About dropdown, the schedule day filter, the photo/video
+`assets/site.js` adds the mobile menu (the nav collapses behind a Menu button below 1100px), the About dropdown, the schedule day filter, the photo/video
 filter and the policies accordion. Without JavaScript every page still shows all of
 its content: the full schedule, all media and every policy expanded.
 
 ## Still to swap in
 
-- The original cat logo (`lukologo1.png`): the wordmark is set in Ruslan Display as a stand-in
 - Real photos for the gallery, teachers and director (placeholders are marked with dashed borders)
 - Confirm the "Other group classes" price ($30 vs $40: the current site lists both)
