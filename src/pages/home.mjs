@@ -1,4 +1,4 @@
-import { esc, map, logo, ENROLL } from '../lib.mjs';
+import { esc, map, ENROLL } from '../lib.mjs';
 
 export const page = 'home';
 
@@ -12,7 +12,7 @@ export const dict = {
     cta1: 'Записаться на 2026–2027 год',
     cta2: 'Наши классы',
     facts: [{ n: '1996', l: 'год основания' }, { n: '2,5–18', l: 'возраст учеников' }, { n: '14', l: 'лет обучения в программе' }],
-    quoteBy: 'А. С. Пушкин, «Руслан и Людмила»',
+    heroPhoto: 'Место для фото', heroPhotoAlt: 'Место для фото: дети на занятии в «Лукоморье»',
     newsLabel: 'Объявление',
     newsTitle: 'Идёт запись на 2026–2027 учебный год.',
     newsText: 'Напишите нам — поможем подобрать группу по возрасту и уровню.',
@@ -68,7 +68,7 @@ export const dict = {
     cta1: 'Enroll for 2026–2027',
     cta2: 'Our classes',
     facts: [{ n: '1996', l: 'founded' }, { n: '2.5–18', l: 'student ages' }, { n: '14', l: 'years of curriculum' }],
-    quoteBy: 'Alexander Pushkin, “Ruslan and Ludmila” (original Russian, with translation)',
+    heroPhoto: 'Photo placeholder', heroPhotoAlt: 'Photo placeholder: children in a Lukomorie class',
     newsLabel: 'Announcement',
     newsTitle: 'Enrollment for the 2026–2027 school year is open.',
     newsText: 'Email us and we’ll help you find the right group for your child’s age and level.',
@@ -150,18 +150,12 @@ export function render(t, lang, P) {
 ${map(t.facts, (f) => `<div><dt>${esc(f.l)}</dt><dd>${esc(f.n)}</dd></div>`)}
 </dl>
 </div>
-<figure class="lk-poem">
-${logo(96, 'display:block;margin-bottom:20px')}
-<blockquote lang="ru">У лукоморья дуб зелёный;
-Златая цепь на дубе том:
-И днём и ночью кот учёный
-Всё ходит по цепи кругом…</blockquote>
-${lang === 'en' ? `<p lang="en" class="lk-poem-tr">By the curving shore a green oak stands,
-a golden chain wound round its trunk,
-and day and night a learned cat
-walks round and round upon the chain…</p>` : ''}
-<figcaption>${esc(t.quoteBy)}</figcaption>
-</figure>
+<div role="img" aria-label="${esc(t.heroPhotoAlt)}" class="lk-hero-photo">
+<span>
+<svg aria-hidden="true" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"></rect><circle cx="9" cy="10" r="2"></circle><path d="M21 16l-5-5-8 8"></path></svg>
+<span>${esc(t.heroPhoto)}</span>
+</span>
+</div>
 </div>
 </section>
 

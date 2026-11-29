@@ -184,10 +184,8 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--amber); outline
 .lk-facts > div { display: flex; flex-direction: column-reverse; gap: 2px; }
 .lk-facts dt { font-size: 15px; color: #B9C4B5; }
 .lk-facts dd { margin: 0; font-family: var(--font-head); font-weight: 700; font-size: 34px; line-height: 42px; color: var(--amber); }
-.lk-poem { margin: 0; background: #F6ECD8; color: var(--ink); border-radius: 28px; padding: clamp(28px, 4vw, 48px); position: relative; box-shadow: 0 30px 60px -30px rgba(0, 0, 0, .6); }
-.lk-poem blockquote { margin: 0; font-family: var(--font-head); font-size: clamp(20px, 2vw, 24px); line-height: 1.6; white-space: pre-line; }
-.lk-poem-tr { margin: 16px 0 0; color: var(--muted); white-space: pre-line; font-style: italic; }
-.lk-poem figcaption { margin-top: 20px; font-size: 15px; color: var(--muted-2); }
+.lk-hero-photo { aspect-ratio: 4 / 3; border-radius: 28px; background: var(--forest-2); border: 2px dashed #6E8C7E; display: grid; place-items: center; color: #B9C4B5; font-size: 16px; text-align: center; padding: 24px; }
+.lk-hero-photo > span { display: flex; flex-direction: column; align-items: center; gap: 10px; }
 .lk-stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
 .lk-stats > div { background: var(--forest-2); border: 1px solid var(--forest-line); border-radius: 20px; padding: 22px; }
 .lk-stat-n { margin: 0; font-family: var(--font-head); font-weight: 700; font-size: 34px; line-height: 42px; color: var(--amber); }
