@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Подвал сайта · Site footer</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&amp;family=Kurale&amp;family=Ruslan+Display&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}</style>
+</helmet>
+<footer lang="{{lang}}" style="font-family:'Golos Text',system-ui,sans-serif;background:#10241D;color:#D7DDD2;font-size:16px;line-height:1.6">
+<div style="max-width:1200px;margin-inline:auto;padding-inline:clamp(20px,5vw,48px);padding-block:64px 48px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:40px">
+<section aria-labelledby="ft-contact">
+<h2 id="ft-contact" style="margin:0 0 14px;font-family:'Kurale',Georgia,serif;font-weight:400;font-size:24px;color:#F2A93B">{{t.contact}}</h2>
+<address style="font-style:normal;display:flex;flex-direction:column;gap:4px">
+<span>50 Kearney Road</span><span>Needham, MA 02494</span>
+<a href="tel:+17814444300" style="color:#FBF6EC;min-height:32px;display:inline-flex;align-items:center">781-444-4300</a>
+<a href="mailto:lukocenter@gmail.com" style="color:#FBF6EC;min-height:32px;display:inline-flex;align-items:center">lukocenter@gmail.com</a>
+</address>
+</section>
+<section aria-labelledby="ft-theater">
+<h2 id="ft-theater" style="margin:0 0 14px;font-family:'Kurale',Georgia,serif;font-weight:400;font-size:24px;color:#F2A93B">{{t.theater}}</h2>
+<p style="margin:0 0 10px">{{t.theaterText}}</p>
+<a href="http://theaterontheroof.com/" style="color:#FBF6EC;min-height:44px;display:inline-flex;align-items:center">theaterontheroof.com <span aria-hidden="true">&#160;↗</span></a>
+</section>
+<section aria-labelledby="ft-director">
+<h2 id="ft-director" style="margin:0 0 14px;font-family:'Kurale',Georgia,serif;font-weight:400;font-size:24px;color:#F2A93B">{{t.director}}</h2>
+<p style="margin:0">{{t.directorText}}</p>
+</section>
+<nav aria-labelledby="ft-nav">
+<h2 id="ft-nav" style="margin:0 0 14px;font-family:'Kurale',Georgia,serif;font-weight:400;font-size:24px;color:#F2A93B">{{t.sections}}</h2>
+<ul style="list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px 16px">
+<sc-for list="{{links}}" as="l" hint-placeholder-count="6">
+<li><a href="{{l.href}}" style="color:#FBF6EC;min-height:36px;display:inline-flex;align-items:center">{{l.label}}</a></li>
+</sc-for>
+</ul>
+</nav>
+</div>
+<div style="border-top:1px solid #2E4A40">
+<div style="max-width:1200px;margin-inline:auto;padding-inline:clamp(20px,5vw,48px);padding-block:20px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;font-size:14px;color:#B9C4B5">
+<p style="margin:0">© 1996–2026 {{t.legal}}</p>
+<p lang="ru" style="margin:0;font-family:'Ruslan Display',Georgia,serif;font-size:20px;color:#F2A93B">Лукоморье</p>
+</div>
+</div>
+</footer>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"lang":{"editor":"enum","options":["ru","en"],"default":"ru"},"$preview":{"width":1440,"height":460}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const lang = this.props.lang || 'ru';
+    const D = {
+      ru: { contact: 'Контакты', theater: '«Театр на крыше»', theaterText: 'Информация о постановках, афиша и заказ билетов.', director: 'Людмила Старобинец', directorText: 'Директор и творческий руководитель научно-эстетического центра «Лукоморье».', sections: 'Разделы', legal: 'Детский научно-эстетический центр «Лукоморье»',
+        links: [ ['О центре', 'About.dc.html'], ['Классы', 'Classes.dc.html'], ['Расписание', 'Classes.dc.html'], ['Правила', 'Rules.dc.html'], ['Фото и видео', 'News.dc.html'], ['Новости', 'News.dc.html'] ] },
+      en: { contact: 'Contact', theater: 'Theater on the Roof', theaterText: 'Productions, the season poster and ticket orders.', director: 'Lyudmila Starobinets', directorText: 'Director and artistic leader of the Lukomorie Children’s Center for Science & the Arts.', sections: 'Explore', legal: 'Lukomorie Children’s Center for Science & the Arts',
+        links: [ ['About', 'About.dc.html'], ['Classes', 'Classes.dc.html'], ['Schedule', 'Classes.dc.html'], ['Policies', 'Rules.dc.html'], ['Photo & video', 'News.dc.html'], ['News', 'News.dc.html'] ] }
+    };
+    const t = D[lang] || D.ru;
+    return { lang: lang, t: t, links: t.links.map((p) => ({ label: p[0], href: p[1] })) };
+  }
+}
+</script>
+</body>
+</html>

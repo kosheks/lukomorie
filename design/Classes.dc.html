@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Классы и расписание — Лукоморье</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&amp;family=Kurale&amp;family=Ruslan+Display&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#FBF6EC}
+*{box-sizing:border-box}
+.lk-wrap{max-width:1200px;margin-inline:auto;padding-inline:clamp(20px,5vw,48px)}
+a{color:#B83A12}a:hover{color:#8A2A0C}
+a:focus-visible,button:focus-visible{outline:3px solid #F2A93B;outline-offset:3px;border-radius:8px}
+h1,h2,h3{font-family:'Kurale',Georgia,serif;font-weight:400;margin:0}
+.lk-skip{position:absolute;left:-9999px;top:8px;z-index:10;background:#2A1D14;color:#FBF6EC;padding:12px 18px;border-radius:8px}
+.lk-skip:focus{left:16px;color:#FBF6EC}
+.lk-btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:12px 26px;border-radius:999px;background:#B83A12;color:#fff;font-weight:600;font-size:17px;text-decoration:none;border:2px solid #B83A12}
+.lk-btn:hover{background:#8A2A0C;border-color:#8A2A0C;color:#fff}
+.lk-nav:hover{background:#F1E4CC}
+.lk-sched th,.lk-sched td{text-align:left;padding:14px 16px;border-bottom:1px solid #EFE4D1;vertical-align:top}
+.lk-sched tbody tr:hover{background:#FDF9F1}
+@media (prefers-reduced-motion: reduce){*{transition:none!important;animation:none!important}}
+</style>
+</helmet>
+<div lang="{{lang}}" style="font-family:'Golos Text',system-ui,sans-serif;color:#2A1D14;background:#FBF6EC;font-size:18px;line-height:1.6">
+<a href="#main" class="lk-skip">{{t.skip}}</a>
+<dc-import name="Header" lang="{{lang}}" on-lang="{{setLang}}" active="classes" hint-size="100%,170px"></dc-import>
+<main id="main">
+
+<section aria-labelledby="page-title" style="background:#F3EAD8;border-bottom:1px solid #E6D9C2">
+<div class="lk-wrap" style="padding-block:clamp(48px,6vw,80px)">
+<nav aria-label="{{t.crumbLabel}}" style="font-size:15px;margin-bottom:16px"><a href="Main.dc.html">{{t.home}}</a> <span aria-hidden="true" style="color:#6B5646">/</span> <span aria-current="page" style="color:#5E4A3B">{{t.title}}</span></nav>
+<h1 id="page-title" style="font-size:clamp(40px,5vw,60px);line-height:1.08;color:#2A1D14">{{t.title}}</h1>
+<p style="margin:16px 0 0;max-width:40em;color:#5E4A3B;font-size:20px">{{t.lead}}</p>
+</div>
+</section>
+
+<section aria-labelledby="progs-title" class="lk-wrap" style="padding-block:clamp(56px,7vw,96px)">
+<h2 id="progs-title" style="font-size:clamp(32px,3.6vw,44px);color:#2A1D14;margin-bottom:32px">{{t.progsTitle}}</h2>
+<ul style="list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,500px),1fr));gap:24px">
+<sc-for list="{{t.progs}}" as="p" hint-placeholder-count="4">
+<li style="background:#fff;border:1px solid #E6D9C2;border-radius:24px;padding:28px;display:flex;flex-direction:column;gap:10px">
+<div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 16px;align-items:baseline">
+<h3 style="font-size:26px;color:#2A1D14">{{p.name}}</h3>
+<span style="font-size:15px;font-weight:600;color:#2F5D3A;background:#E4EEDD;border-radius:999px;padding:4px 12px">{{p.ages}}</span>
+</div>
+<p style="margin:0;color:#5E4A3B;font-size:17px">{{p.desc}}</p>
+<dl style="margin:8px 0 0;display:grid;grid-template-columns:auto 1fr;gap:4px 16px;font-size:16px">
+<dt style="color:#6B5646">{{t.lblTeacher}}</dt><dd style="margin:0;font-weight:600">{{p.teacher}}</dd>
+<dt style="color:#6B5646">{{t.lblLength}}</dt><dd style="margin:0;font-weight:600">{{p.len}}</dd>
+<dt style="color:#6B5646">{{t.lblPrice}}</dt><dd style="margin:0;font-weight:600">{{p.price}}</dd>
+</dl>
+</li>
+</sc-for>
+</ul>
+</section>
+
+<section aria-labelledby="sched-title" style="background:#fff;border-block:1px solid #E6D9C2">
+<div class="lk-wrap" style="padding-block:clamp(56px,7vw,96px)">
+<div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px 32px;margin-bottom:28px">
+<div>
+<h2 id="sched-title" style="font-size:clamp(32px,3.6vw,44px);color:#2A1D14">{{t.schedTitle}}</h2>
+<p style="margin:8px 0 0;color:#5E4A3B">{{t.schedLead}}</p>
+</div>
+<div role="group" aria-label="{{t.filterLabel}}" style="display:flex;flex-wrap:wrap;gap:8px">
+<sc-for list="{{days}}" as="d" hint-placeholder-count="7">
+<button type="button" aria-pressed="{{d.pressed}}" onClick="{{d.pick}}" style="{{d.style}}">{{d.label}}</button>
+</sc-for>
+</div>
+</div>
+<p role="status" style="margin:0 0 12px;font-size:15px;color:#6B5646">{{countText}}</p>
+<div style="overflow-x:auto;border:1px solid #E6D9C2;border-radius:20px">
+<table class="lk-sched" style="width:100%;min-width:760px;border-collapse:collapse;font-size:16px">
+<caption style="text-align:left;padding:16px;font-weight:600;font-size:17px;color:#2A1D14">{{caption}}</caption>
+<thead style="background:#F3EAD8">
+<tr>
+<th scope="col" style="font-size:14px;letter-spacing:.04em;text-transform:uppercase;color:#5E4A3B">{{t.cDay}}</th>
+<th scope="col" style="font-size:14px;letter-spacing:.04em;text-transform:uppercase;color:#5E4A3B">{{t.cTime}}</th>
+<th scope="col" style="font-size:14px;letter-spacing:.04em;text-transform:uppercase;color:#5E4A3B">{{t.cClass}}</th>
+<th scope="col" style="font-size:14px;letter-spacing:.04em;text-transform:uppercase;color:#5E4A3B">{{t.cGroup}}</th>
+<th scope="col" style="font-size:14px;letter-spacing:.04em;text-transform:uppercase;color:#5E4A3B">{{t.cTeacher}}</th>
+</tr>
+</thead>
+<tbody>
+<sc-for list="{{rows}}" as="r" hint-placeholder-count="8">
+<tr>
+<th scope="row" style="font-weight:700;color:#2A1D14;white-space:nowrap">{{r.day}}</th>
+<td style="white-space:nowrap;font-variant-numeric:tabular-nums">{{r.time}}</td>
+<td><span style="{{r.tag}}">{{r.prog}}</span></td>
+<td>{{r.group}}</td>
+<td>{{r.teacher}}</td>
+</tr>
+</sc-for>
+</tbody>
+</table>
+</div>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:24px;margin-top:32px">
+<section aria-labelledby="par-title" style="background:#FBF6EC;border-radius:20px;padding:24px">
+<h3 id="par-title" style="font-size:22px;color:#2A1D14;margin-bottom:8px">{{t.parTitle}}</h3>
+<p style="margin:0 0 10px;font-size:16px;color:#5E4A3B">{{t.parLead}}</p>
+<ul style="margin:0;padding-left:20px;font-size:16px;display:flex;flex-direction:column;gap:4px">
+<sc-for list="{{t.parallel}}" as="x" hint-placeholder-count="4"><li>{{x}}</li></sc-for>
+</ul>
+</section>
+<section aria-labelledby="zoom-title" style="background:#E4EEDD;border-radius:20px;padding:24px">
+<h3 id="zoom-title" style="font-size:22px;color:#1F3D27;margin-bottom:8px">{{t.zoomTitle}}</h3>
+<p style="margin:0;font-size:16px;color:#2A3F2F">{{t.zoomText}}</p>
+</section>
+</div>
+</div>
+</section>
+
+<section aria-labelledby="cta-title" class="lk-wrap" style="padding-block:clamp(56px,7vw,96px);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:24px">
+<div style="max-width:640px">
+<h2 id="cta-title" style="font-size:clamp(30px,3.4vw,40px);color:#2A1D14">{{t.ctaTitle}}</h2>
+<p style="margin:10px 0 0;color:#5E4A3B">{{t.ctaText}}</p>
+</div>
+<a class="lk-btn" href="mailto:lukocenter@gmail.com?subject=Lukomorie%20enrollment%202026-2027">{{t.ctaBtn}}</a>
+</section>
+
+</main>
+<dc-import name="Footer" lang="{{lang}}" hint-size="100%,460px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"lang":{"editor":"enum","options":["ru","en"],"default":"ru"},"$preview":{"width":1440,"height":2600}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { lang: null, day: 'all' }; }
+  dict() {
+    return {
+      ru: {
+        skip: 'Перейти к основному содержанию', crumbLabel: 'Навигационная цепочка', home: 'Главная',
+        title: 'Классы и расписание',
+        lead: 'Группы формируются по возрасту и году обучения. Учебный год 2026–2027: первый семестр — 15 сентября – 30 января, второй — 8 февраля – 19 июня.',
+        progsTitle: 'Программы',
+        lblTeacher: 'Педагог', lblLength: 'Урок', lblPrice: 'Стоимость',
+        progs: [
+          { name: 'Русский язык, литература и театр', ages: '3–18 лет', desc: 'Главная программа «Лукоморья»: 14 лет обучения — от первых букв до серьёзной литературы. Чтение, письмо, речь и сцена; со второго года — ежегодный концерт.', teacher: 'Людмила Старобинец, Люда Аракчеева', len: 'младшие 1 ч 15 мин · старшие 1 ч 30 мин', price: 'от $40 за урок' },
+          { name: 'Рисование и лепка', ages: 'Все возрасты', desc: 'Рисунок, живопись и лепка в небольшой группе. Три группы по субботам.', teacher: 'Элина Старобинец', len: '1 ч 15 мин', price: '$40 за урок (семестр)' },
+          { name: 'Программа комплексного развития «Егоза»', ages: '2,5–4 года', desc: 'Первое знакомство с «Лукоморьем» для самых маленьких — общий класс по воскресеньям.', teacher: 'Наталья Щукина', len: '1 ч 15 мин', price: 'по запросу' },
+          { name: 'Техника Александера', ages: 'Возраст — по запросу', desc: 'Метод осознанного движения, осанки и свободы тела.', teacher: 'Анна Толстая', len: 'по запросу', price: 'по запросу' }
+        ],
+        schedTitle: 'Расписание занятий', schedLead: 'Нажмите на день недели, чтобы оставить только его занятия.',
+        filterLabel: 'Фильтр по дню недели', all: 'Все дни', captionAll: 'Расписание на неделю, 2026–2027', captionDay: 'Занятия: ',
+        count: (n) => 'Показано занятий: ' + n,
+        cDay: 'День', cTime: 'Время', cClass: 'Класс', cGroup: 'Группа', cTeacher: 'Педагог',
+        days: { mon: 'Понедельник', tue: 'Вторник', thu: 'Четверг', fri: 'Пятница', sat: 'Суббота', sun: 'Воскресенье' },
+        short: { mon: 'Пн', tue: 'Вт', thu: 'Чт', fri: 'Пт', sat: 'Сб', sun: 'Вс' },
+        prog: { rlt: 'Русский язык, литература и театр', art: 'Рисование и лепка', egoza: '«Егоза»' },
+        group: (r) => r.p === 'art' ? 'Все возрасты' : r.p === 'egoza' ? '2,5–4 года · общий класс' : r.a + ' лет · ' + r.y + '-й год',
+        teachers: { LS: 'Людмила Старобинец', LA: 'Люда Аракчеева', ES: 'Элина Старобинец', NS: 'Наталья Щукина' },
+        parTitle: 'Параллельные группы', parLead: 'Одна и та же программа идёт в двух днях — выбирайте удобный:',
+        parallel: [ '4-й год: вторник 16:30 или суббота 12:30', '8-й год: вторник 18:00 или суббота 10:45', '1-й год: четверг 16:30 или суббота 12:30', '5-й год: четверг 18:00 или суббота 11:00' ],
+        zoomTitle: 'Можно онлайн', zoomText: 'Если ребёнок не может прийти, он может подключиться к уроку по Zoom. Предупредите нас не позднее чем за 2 часа до начала занятия.',
+        ctaTitle: 'Не знаете, какая группа подойдёт?', ctaText: 'Напишите нам возраст ребёнка и уровень русского — мы подберём класс.', ctaBtn: 'Написать на lukocenter@gmail.com'
+      },
+      en: {
+        skip: 'Skip to main content', crumbLabel: 'Breadcrumb', home: 'Home',
+        title: 'Classes & schedule',
+        lead: 'Groups are organized by age and year of study. 2026–2027 school year: Semester I runs Sep 15 – Jan 30, Semester II Feb 8 – Jun 19.',
+        progsTitle: 'Programs',
+        lblTeacher: 'Teacher', lblLength: 'Lesson', lblPrice: 'Tuition',
+        progs: [
+          { name: 'Russian Language, Literature & Theater', ages: 'Ages 3–18', desc: 'Lukomorie’s core program: a 14-year path from first letters to serious literature. Reading, writing, speech and the stage, with an annual concert from year two.', teacher: 'Lyudmila Starobinets, Lyuda Arakcheeva', len: 'younger 75 min · older 90 min', price: 'from $40 per lesson' },
+          { name: 'Drawing & Clay Modeling', ages: 'All ages', desc: 'Drawing, painting and clay sculpture in a small group. Three groups on Saturdays.', teacher: 'Elina Starobinets', len: '75 min', price: '$40 per lesson (semester)' },
+          { name: '“Egoza” Early Development', ages: 'Ages 2.5–4', desc: 'Our youngest learners’ first taste of Lukomorie — one mixed class on Sundays.', teacher: 'Natalia Shchukina', len: '75 min', price: 'on request' },
+          { name: 'Alexander Technique', ages: 'Ages on request', desc: 'A method for mindful movement, posture and ease in the body.', teacher: 'Anna Tolstaya', len: 'on request', price: 'on request' }
+        ],
+        schedTitle: 'Weekly schedule', schedLead: 'Pick a day to show only that day’s classes.',
+        filterLabel: 'Filter by day of the week', all: 'All days', captionAll: 'Weekly schedule, 2026–2027', captionDay: 'Classes on ',
+        count: (n) => 'Showing ' + n + (n === 1 ? ' class' : ' classes'),
+        cDay: 'Day', cTime: 'Time', cClass: 'Class', cGroup: 'Group', cTeacher: 'Teacher',
+        days: { mon: 'Monday', tue: 'Tuesday', thu: 'Thursday', fri: 'Friday', sat: 'Saturday', sun: 'Sunday' },
+        short: { mon: 'Mon', tue: 'Tue', thu: 'Thu', fri: 'Fri', sat: 'Sat', sun: 'Sun' },
+        prog: { rlt: 'Russian Language, Literature & Theater', art: 'Drawing & Clay Modeling', egoza: '“Egoza” Early Development' },
+        group: (r) => r.p === 'art' ? 'All ages' : r.p === 'egoza' ? 'Ages 2.5–4 · mixed class' : 'Ages ' + r.a + ' · Year ' + r.y,
+        teachers: { LS: 'Lyudmila Starobinets', LA: 'Lyuda Arakcheeva', ES: 'Elina Starobinets', NS: 'Natalia Shchukina' },
+        parTitle: 'Parallel groups', parLead: 'These levels meet on two different days — choose the one that works for you:',
+        parallel: [ 'Year 4: Tuesday 4:30 pm or Saturday 12:30 pm', 'Year 8: Tuesday 6:00 pm or Saturday 10:45 am', 'Year 1: Thursday 4:30 pm or Saturday 12:30 pm', 'Year 5: Thursday 6:00 pm or Saturday 11:00 am' ],
+        zoomTitle: 'Join online', zoomText: 'If your child can’t come in, they can join the lesson over Zoom. Just let us know at least 2 hours before class.',
+        ctaTitle: 'Not sure which group fits?', ctaText: 'Tell us your child’s age and Russian level and we’ll suggest a class.', ctaBtn: 'Email lukocenter@gmail.com'
+      }
+    };
+  }
+  rows() {
+    return [
+      { d: 'mon', s: '16:30', e: '17:45', p: 'rlt', a: '4–6', y: 2, t: 'LS' },
+      { d: 'mon', s: '18:00', e: '19:30', p: 'rlt', a: '13–14', y: 11, t: 'LS' },
+      { d: 'mon', s: '19:30', e: '21:00', p: 'rlt', a: '14–15', y: 12, t: 'LS' },
+      { d: 'tue', s: '16:30', e: '17:45', p: 'rlt', a: '7–8', y: 4, t: 'LS' },
+      { d: 'tue', s: '18:00', e: '19:30', p: 'rlt', a: '10–11', y: 8, t: 'LS' },
+      { d: 'thu', s: '16:30', e: '17:45', p: 'rlt', a: '9–10', y: 6, t: 'LS' },
+      { d: 'thu', s: '16:30', e: '17:45', p: 'rlt', a: '3–5', y: 1, t: 'LA' },
+      { d: 'thu', s: '18:00', e: '19:15', p: 'rlt', a: '8–9', y: 5, t: 'LS' },
+      { d: 'fri', s: '16:00', e: '17:15', p: 'rlt', a: '6–7', y: 3, t: 'LS' },
+      { d: 'fri', s: '17:30', e: '19:30', p: 'rlt', a: '17–18', y: 14, t: 'LS' },
+      { d: 'sat', s: '10:45', e: '12:15', p: 'rlt', a: '10–11', y: 8, t: 'LS' },
+      { d: 'sat', s: '11:00', e: '12:15', p: 'art', t: 'ES' },
+      { d: 'sat', s: '11:00', e: '12:15', p: 'rlt', a: '8–9', y: 5, t: 'LA' },
+      { d: 'sat', s: '12:30', e: '13:45', p: 'rlt', a: '3–5', y: 1, t: 'LA' },
+      { d: 'sat', s: '12:30', e: '13:45', p: 'art', t: 'ES' },
+      { d: 'sat', s: '12:30', e: '13:45', p: 'rlt', a: '7–8', y: 4, t: 'LS' },
+      { d: 'sat', s: '14:00', e: '15:15', p: 'art', t: 'ES' },
+      { d: 'sun', s: '10:00', e: '11:15', p: 'egoza', t: 'NS' }
+    ];
+  }
+  fmt(hm, lang) {
+    if (lang === 'ru') return hm;
+    const parts = hm.split(':'); let h = parseInt(parts[0], 10); const ap = h >= 12 ? 'pm' : 'am';
+    h = h % 12; if (h === 0) h = 12;
+    return h + ':' + parts[1] + ' ' + ap;
+  }
+  renderVals() {
+    const lang = this.state.lang || this.props.lang || 'ru';
+    const D = this.dict(); const t = D[lang] || D.ru;
+    const day = this.state.day;
+    const tags = { rlt: 'background:#FBE3D6;color:#8A2A0C', art: 'background:#E4EEDD;color:#1F3D27', egoza: 'background:#FCEBCB;color:#5C3D06' };
+    const all = this.rows();
+    const shown = all.filter((r) => day === 'all' || r.d === day).map((r) => ({
+      day: t.days[r.d],
+      time: this.fmt(r.s, lang) + '–' + this.fmt(r.e, lang),
+      prog: t.prog[r.p],
+      tag: tags[r.p] + ';display:inline-block;border-radius:8px;padding:2px 10px;font-weight:600;font-size:15px',
+      group: t.group(r),
+      teacher: t.teachers[r.t]
+    }));
+    const pill = 'min-height:44px;padding:8px 16px;border-radius:999px;font-size:15px;font-family:inherit;cursor:pointer;';
+    const keys = ['all', 'mon', 'tue', 'thu', 'fri', 'sat', 'sun'];
+    const days = keys.map((k) => ({
+      label: k === 'all' ? t.all : t.short[k],
+      pressed: day === k ? 'true' : 'false',
+      style: pill + (day === k ? 'background:#2A1D14;color:#FBF6EC;border:1px solid #2A1D14;font-weight:700' : 'background:#fff;color:#2A1D14;border:1px solid #CDBB9C;font-weight:500'),
+      pick: () => this.setState({ day: k })
+    }));
+    return {
+      lang: lang, t: t, rows: shown, days: days,
+      caption: day === 'all' ? t.captionAll : t.captionDay + t.days[day],
+      countText: t.count(shown.length),
+      setLang: (l) => this.setState({ lang: l })
+    };
+  }
+}
+</script>
+</body>
+</html>

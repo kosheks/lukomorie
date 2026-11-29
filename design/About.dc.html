@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>О нашем центре — Лукоморье</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&amp;family=Kurale&amp;family=Ruslan+Display&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#FBF6EC}
+*{box-sizing:border-box}
+.lk-wrap{max-width:1200px;margin-inline:auto;padding-inline:clamp(20px,5vw,48px)}
+a{color:#B83A12}a:hover{color:#8A2A0C}
+a:focus-visible,button:focus-visible{outline:3px solid #F2A93B;outline-offset:3px;border-radius:8px}
+h1,h2,h3{font-family:'Kurale',Georgia,serif;font-weight:400;margin:0}
+.lk-skip{position:absolute;left:-9999px;top:8px;z-index:10;background:#2A1D14;color:#FBF6EC;padding:12px 18px;border-radius:8px}
+.lk-skip:focus{left:16px;color:#FBF6EC}
+.lk-btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:12px 26px;border-radius:999px;background:#B83A12;color:#fff;font-weight:600;font-size:17px;text-decoration:none;border:2px solid #B83A12}
+.lk-btn:hover{background:#8A2A0C;border-color:#8A2A0C;color:#fff}
+.lk-nav:hover{background:#F1E4CC}
+.lk-fee th,.lk-fee td{text-align:left;padding:14px 16px;border-bottom:1px solid #EFE4D1;vertical-align:top}
+@media (prefers-reduced-motion: reduce){*{transition:none!important;animation:none!important}}
+</style>
+</helmet>
+<div lang="{{lang}}" style="font-family:'Golos Text',system-ui,sans-serif;color:#2A1D14;background:#FBF6EC;font-size:18px;line-height:1.6">
+<a href="#main" class="lk-skip">{{t.skip}}</a>
+<dc-import name="Header" lang="{{lang}}" on-lang="{{setLang}}" active="about" hint-size="100%,170px"></dc-import>
+<main id="main">
+
+<section aria-labelledby="page-title" style="background:#10241D;color:#FBF6EC">
+<div class="lk-wrap" style="padding-block:clamp(56px,7vw,96px);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:48px;align-items:center">
+<div>
+<nav aria-label="{{t.crumbLabel}}" style="font-size:15px;margin-bottom:16px"><a href="Main.dc.html" style="color:#F2A93B">{{t.home}}</a> <span aria-hidden="true" style="color:#B9C4B5">/</span> <span aria-current="page" style="color:#D7DDD2">{{t.title}}</span></nav>
+<h1 id="page-title" style="font-size:clamp(40px,5vw,60px);line-height:1.08;color:#FBF6EC">{{t.title}}</h1>
+<p style="margin:20px 0 0;color:#D7DDD2;font-size:20px;max-width:34em">{{t.lead}}</p>
+</div>
+<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px">
+<sc-for list="{{t.stats}}" as="s" hint-placeholder-count="4">
+<div style="background:#18332A;border:1px solid #2E4A40;border-radius:20px;padding:22px">
+<p style="margin:0;font-family:'Kurale',Georgia,serif;font-size:38px;line-height:1;color:#F2A93B">{{s.n}}</p>
+<p style="margin:8px 0 0;font-size:15px;color:#D7DDD2">{{s.l}}</p>
+</div>
+</sc-for>
+</div>
+</div>
+</section>
+
+<section aria-labelledby="history-title" class="lk-wrap" style="padding-block:clamp(56px,7vw,96px);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:48px">
+<div>
+<h2 id="history-title" style="font-size:clamp(32px,3.6vw,44px);color:#2A1D14">{{t.histTitle}}</h2>
+</div>
+<div style="display:flex;flex-direction:column;gap:18px;color:#3F2F23">
+<p style="margin:0">{{t.hist1}}</p>
+<p style="margin:0">{{t.hist2}}</p>
+</div>
+</section>
+
+<section aria-labelledby="teachers-title" id="teachers" style="background:#F3EAD8;border-block:1px solid #E6D9C2">
+<div class="lk-wrap" style="padding-block:clamp(56px,7vw,96px)">
+<h2 id="teachers-title" style="font-size:clamp(32px,3.6vw,44px);color:#2A1D14">{{t.teachTitle}}</h2>
+<p style="margin:10px 0 36px;color:#5E4A3B">{{t.teachLead}}</p>
+<ul style="list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:24px">
+<sc-for list="{{t.staff}}" as="s" hint-placeholder-count="6">
+<li style="background:#fff;border:1px solid #E6D9C2;border-radius:24px;padding:24px;display:flex;gap:18px;align-items:center">
+<div role="img" aria-label="{{s.ph}}" style="flex:0 0 auto;width:84px;height:84px;border-radius:50%;background:#F6ECD8;border:2px dashed #CDBB9C;display:grid;place-items:center;font-family:'Kurale',Georgia,serif;font-size:28px;color:#8A6E55">{{s.ini}}</div>
+<div>
+<h3 style="font-size:23px;line-height:1.2;color:#2A1D14">{{s.name}}</h3>
+<p style="margin:4px 0 0;font-size:15px;color:#5E4A3B">{{s.role}}</p>
+</div>
+</li>
+</sc-for>
+</ul>
+</div>
+</section>
+
+<div class="lk-wrap" style="padding-block:clamp(56px,7vw,96px);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:40px;align-items:start">
+<section aria-labelledby="cal-title" style="background:#fff;border:1px solid #E6D9C2;border-radius:28px;padding:clamp(24px,3.5vw,40px)">
+<h2 id="cal-title" style="font-size:36px;color:#2A1D14">{{t.calTitle}}</h2>
+<dl style="margin:24px 0 0;display:flex;flex-direction:column">
+<sc-for list="{{t.cal}}" as="c" hint-placeholder-count="7">
+<div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:16px;padding:14px 0;border-top:1px solid #EFE4D1">
+<dt style="color:#5E4A3B;font-size:16px">{{c.k}}</dt>
+<dd style="margin:0;font-weight:600;font-size:16px">{{c.v}}</dd>
+</div>
+</sc-for>
+</dl>
+</section>
+<section aria-labelledby="fee-title" style="display:flex;flex-direction:column;gap:16px">
+<h2 id="fee-title" style="font-size:36px;color:#2A1D14">{{t.feeTitle}}</h2>
+<p style="margin:0;color:#5E4A3B;font-size:16px">{{t.feeLead}}</p>
+<div style="overflow-x:auto;border:1px solid #E6D9C2;border-radius:20px;background:#fff">
+<table class="lk-fee" style="width:100%;min-width:520px;border-collapse:collapse;font-size:16px">
+<caption style="position:absolute;left:-9999px">{{t.feeCaption}}</caption>
+<thead style="background:#F3EAD8">
+<tr>
+<th scope="col" style="font-size:14px;text-transform:uppercase;letter-spacing:.04em;color:#5E4A3B">{{t.fClass}}</th>
+<th scope="col" style="font-size:14px;text-transform:uppercase;letter-spacing:.04em;color:#5E4A3B">{{t.fSem}}</th>
+<th scope="col" style="font-size:14px;text-transform:uppercase;letter-spacing:.04em;color:#5E4A3B">{{t.fOne}}</th>
+</tr>
+</thead>
+<tbody>
+<sc-for list="{{t.fees}}" as="f" hint-placeholder-count="4">
+<tr>
+<th scope="row" style="font-weight:600;color:#2A1D14">{{f.name}}<span style="display:block;font-weight:400;font-size:14px;color:#6B5646">{{f.len}}</span></th>
+<td style="font-weight:700;font-variant-numeric:tabular-nums">{{f.sem}}</td>
+<td style="font-variant-numeric:tabular-nums">{{f.one}}</td>
+</tr>
+</sc-for>
+</tbody>
+</table>
+</div>
+<h3 style="font-size:24px;color:#2A1D14;margin-top:8px">{{t.extraTitle}}</h3>
+<ul style="margin:0;padding-left:20px;font-size:16px;color:#3F2F23;display:flex;flex-direction:column;gap:6px">
+<sc-for list="{{t.extras}}" as="x" hint-placeholder-count="3"><li>{{x}}</li></sc-for>
+</ul>
+<a href="Rules.dc.html" style="font-weight:600;min-height:44px;display:inline-flex;align-items:center">{{t.rulesLink}} →</a>
+</section>
+</div>
+
+</main>
+<dc-import name="Footer" lang="{{lang}}" hint-size="100%,460px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"lang":{"editor":"enum","options":["ru","en"],"default":"ru"},"$preview":{"width":1440,"height":3900}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { lang: null }; }
+  dict() {
+    return {
+      ru: {
+        skip: 'Перейти к основному содержанию', crumbLabel: 'Навигационная цепочка', home: 'Главная',
+        title: 'О нашем центре',
+        lead: 'Детский научно-эстетический центр «Лукоморье» — место, где русский язык, литература, математика и театр соединяются в одну живую школу.',
+        stats: [ { n: '1996', l: 'год основания' }, { n: '6', l: 'педагогов и сотрудников' }, { n: '4', l: 'программы' }, { n: '2', l: 'концерта в год' } ],
+        histTitle: 'Наша история',
+        hist1: 'В 1996 году Людмила Старобинец — актриса, чтец и телеведущая — открыла в Бостоне класс русского языка, литературы и основ артистизма для русскоязычных детей. Из этого класса вырос Детский научно-эстетический центр «Лукоморье».',
+        hist2: 'С тех пор центр выпустил не одно поколение учеников. Наши выпускники говорят, читают и пишут по-русски грамотно, хорошо знают русскую литературу, математику и логику — и умеют держаться на сцене.',
+        teachTitle: 'Наши учителя', teachLead: 'Небольшая команда, которая знает каждого ученика по имени.',
+        staff: [
+          { name: 'Людмила Старобинец', role: 'Директор и творческий руководитель · русский язык, литература и театр', ini: 'ЛС', ph: 'Место для фото: Людмила Старобинец' },
+          { name: 'Людмила Аракчеева', role: 'Педагог · русский язык, литература и театр; секретарь', ini: 'ЛА', ph: 'Место для фото: Людмила Аракчеева' },
+          { name: 'Элина Старобинец', role: 'Педагог · рисование и лепка', ini: 'ЭС', ph: 'Место для фото: Элина Старобинец' },
+          { name: 'Наталья Щукина', role: 'Педагог · программа «Егоза»', ini: 'НЩ', ph: 'Место для фото: Наталья Щукина' },
+          { name: 'Анна Толстая', role: 'Педагог · техника Александера', ini: 'АТ', ph: 'Место для фото: Анна Толстая' },
+          { name: 'Лена Драйс', role: 'Секретарь', ini: 'ЛД', ph: 'Место для фото: Лена Драйс' }
+        ],
+        calTitle: 'Календарь 2026–2027',
+        cal: [
+          { k: 'I семестр', v: '15 сентября – 30 января' },
+          { k: 'Зимние каникулы', v: '31 января – 7 февраля' },
+          { k: 'II семестр', v: '8 февраля – 19 июня' },
+          { k: 'Нет занятий', v: '26 ноября, 25 и 31 декабря, 1 января' },
+          { k: 'Зимний концерт (старшие)', v: '24 января · репетиции 21–23 января' },
+          { k: 'Летний концерт (младшие)', v: '23 мая · репетиции 20–22 мая' },
+          { k: 'Остальные праздники', v: 'обычные учебные дни' }
+        ],
+        feeTitle: 'Оплата', feeLead: 'Стоимость одного урока при оплате за семестр или за каждое занятие отдельно.', feeCaption: 'Стоимость занятий',
+        fClass: 'Занятие', fSem: 'За семестр', fOne: 'Разово',
+        fees: [
+          { name: 'Русский язык и литература — младшие', len: '1 ч 15 мин', sem: '$40', one: '$45' },
+          { name: 'Русский язык и литература — старшие', len: '1 ч 30 мин', sem: '$50', one: '$55' },
+          { name: 'Рисование и лепка', len: '1 ч 15 мин', sem: '$40', one: '$45' },
+          { name: 'Другие групповые занятия', len: '1 ч 15 мин', sem: '$30', one: '$35' }
+        ],
+        extraTitle: 'Дополнительные взносы',
+        extras: [ 'Материалы, русский язык: $150 за семестр (призы, копии, реквизит, костюмы)', 'Материалы, рисование и лепка: $130 за семестр', 'Репетиции и концерт: $130 (младшие) или $150 (старшие)' ],
+        rulesLink: 'Правила оплаты и пропусков'
+      },
+      en: {
+        skip: 'Skip to main content', crumbLabel: 'Breadcrumb', home: 'Home',
+        title: 'About the center',
+        lead: 'Lukomorie Children’s Center for Science & the Arts is where Russian language, literature, math and theater come together in one living school.',
+        stats: [ { n: '1996', l: 'founded' }, { n: '6', l: 'teachers & staff' }, { n: '4', l: 'programs' }, { n: '2', l: 'concerts a year' } ],
+        histTitle: 'Our story',
+        hist1: 'In 1996 Lyudmila Starobinets — an actress, reciter and TV host — opened a class in Russian language, literature and the fundamentals of performance for Russian-speaking children in Boston. That class grew into the Lukomorie Children’s Center for Science & the Arts.',
+        hist2: 'Since then the center has graduated generation after generation of students. Our graduates speak, read and write Russian correctly, know Russian literature, math and logic well — and are at home on a stage.',
+        teachTitle: 'Our teachers', teachLead: 'A small team that knows every student by name.',
+        staff: [
+          { name: 'Lyudmila Starobinets', role: 'Director & artistic leader · Russian language, literature & theater', ini: 'LS', ph: 'Photo placeholder: Lyudmila Starobinets' },
+          { name: 'Lyudmila Arakcheeva', role: 'Teacher · Russian language, literature & theater; office', ini: 'LA', ph: 'Photo placeholder: Lyudmila Arakcheeva' },
+          { name: 'Elina Starobinets', role: 'Teacher · Drawing & clay modeling', ini: 'ES', ph: 'Photo placeholder: Elina Starobinets' },
+          { name: 'Natalia Shchukina', role: 'Teacher · “Egoza” early development', ini: 'NS', ph: 'Photo placeholder: Natalia Shchukina' },
+          { name: 'Anna Tolstaya', role: 'Teacher · Alexander Technique', ini: 'AT', ph: 'Photo placeholder: Anna Tolstaya' },
+          { name: 'Lena Drays', role: 'Office', ini: 'LD', ph: 'Photo placeholder: Lena Drays' }
+        ],
+        calTitle: '2026–2027 calendar',
+        cal: [
+          { k: 'Semester I', v: 'Sep 15 – Jan 30' },
+          { k: 'Winter break', v: 'Jan 31 – Feb 7' },
+          { k: 'Semester II', v: 'Feb 8 – Jun 19' },
+          { k: 'No classes', v: 'Nov 26, Dec 25, Dec 31, Jan 1' },
+          { k: 'Winter concert (older groups)', v: 'Jan 24 · rehearsals Jan 21–23' },
+          { k: 'Summer concert (younger groups)', v: 'May 23 · rehearsals May 20–22' },
+          { k: 'All other holidays', v: 'regular class days' }
+        ],
+        feeTitle: 'Tuition', feeLead: 'Price per lesson, paid for the whole semester or lesson by lesson.', feeCaption: 'Tuition per lesson',
+        fClass: 'Class', fSem: 'Per semester', fOne: 'Per lesson',
+        fees: [
+          { name: 'Russian language & literature — younger', len: '75 min', sem: '$40', one: '$45' },
+          { name: 'Russian language & literature — older', len: '90 min', sem: '$50', one: '$55' },
+          { name: 'Drawing & clay modeling', len: '75 min', sem: '$40', one: '$45' },
+          { name: 'Other group classes', len: '75 min', sem: '$30', one: '$35' }
+        ],
+        extraTitle: 'Additional fees',
+        extras: [ 'Materials, Russian classes: $150 per semester (prizes, copies, props, costumes)', 'Materials, drawing & clay: $130 per semester', 'Rehearsals & concert: $130 (younger) or $150 (older)' ],
+        rulesLink: 'Payment & absence policies'
+      }
+    };
+  }
+  renderVals() {
+    const lang = this.state.lang || this.props.lang || 'ru';
+    const D = this.dict();
+    return { lang: lang, t: D[lang] || D.ru, setLang: (l) => this.setState({ lang: l }) };
+  }
+}
+</script>
+</body>
+</html>
