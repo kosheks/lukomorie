@@ -12,8 +12,8 @@ export const dict = {
     cta2: 'Наши классы',
     facts: [{ n: '1996', l: 'год основания' }, { n: '2,5–18', l: 'возраст учеников' }, { n: '14', l: 'лет обучения в программе' }],
     newsLabel: 'Объявление',
-    newsTitle: 'Идёт запись на 2026–2027 учебный год.',
-    newsText: 'Напишите нам — поможем подобрать группу по возрасту и уровню.',
+    newsTitle: 'Запись на 2026–2027 год завершена.',
+    newsText: 'Если ваш ребёнок хочет начать заниматься в следующем году — напишите нам.',
     newsLink: 'Написать нам',
     progTitle: 'Наши программы',
     progLead: 'Занятия в небольших группах по возрасту — от малышей до выпускников.',
@@ -65,8 +65,8 @@ export const dict = {
     cta2: 'Our classes',
     facts: [{ n: '1996', l: 'founded' }, { n: '2.5–18', l: 'student ages' }, { n: '14', l: 'years of curriculum' }],
     newsLabel: 'Announcement',
-    newsTitle: 'Enrollment for the 2026–2027 school year is open.',
-    newsText: 'Email us and we’ll help you find the right group for your child’s age and level.',
+    newsTitle: 'Enrollment for 2026–2027 is closed.',
+    newsText: 'If your child would like to start next year, email us.',
     newsLink: 'Email us',
     progTitle: 'Our programs',
     progLead: 'Small, age-based groups — from toddlers to graduating seniors.',
@@ -162,7 +162,7 @@ ${map(t.facts, (f) => `<div><dt>${esc(f.l)}</dt><dd>${esc(f.n)}</dd></div>`)}
 <svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#2A1D14" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l18-7-7 18-2.5-7.5z"></path></svg>
 <span><strong>${esc(t.newsTitle)}</strong> ${esc(t.newsText)}</span>
 </p>
-<a href="${ENROLL}" class="lk-banner-link">${esc(t.newsLink)} →</a>
+<a href="mailto:lukocenter@gmail.com?subject=Lukomorie%202027-2028" class="lk-banner-link">${esc(t.newsLink)} →</a>
 </div>
 </section>
 
