@@ -9,7 +9,7 @@ export const dict = {
     crumbLabel: 'Навигационная цепочка', home: 'Главная',
     title: 'Классы',
     lead: 'Небольшие группы по возрасту и году обучения — от малышей 2,5 лет до выпускников.',
-    schedLink: 'Расписание занятий',
+    schedLink: 'Расписание занятий', tuitionLink: 'Оплата',
     progsTitle: 'Программы',
     lblTeacher: 'Педагог', lblLength: 'Урок', lblPrice: 'Стоимость',
     progs: [
@@ -26,7 +26,7 @@ export const dict = {
     crumbLabel: 'Breadcrumb', home: 'Home',
     title: 'Classes',
     lead: 'Small groups organized by age and year of study — from toddlers of 2.5 to graduating seniors.',
-    schedLink: 'See the weekly schedule',
+    schedLink: 'See the weekly schedule', tuitionLink: 'Tuition',
     progsTitle: 'Programs',
     lblTeacher: 'Teacher', lblLength: 'Lesson', lblPrice: 'Tuition',
     progs: [
@@ -59,7 +59,10 @@ ${map(t.progs, (p) => `<li class="lk-panel lk-panel-sm lk-stack-sm">
 </dl>
 </li>`)}
 </ul>
-<a href="${P.to('schedule')}" class="lk-more" style="margin-top:24px">${esc(t.schedLink)} →</a>
+<div class="lk-actions" style="margin-top:24px;gap:8px 32px">
+<a href="${P.to('schedule')}" class="lk-more">${esc(t.schedLink)} →</a>
+<a href="${P.to('tuition')}" class="lk-more">${esc(t.tuitionLink)} →</a>
+</div>
 </section>
 
 <section aria-labelledby="cta-title" class="lk-wrap lk-section lk-cta">

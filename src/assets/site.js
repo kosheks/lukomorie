@@ -27,27 +27,40 @@
     });
   }
 
-  // About dropdown in the header.
-  var aboutBtn = document.querySelector('[aria-controls="lk-about-menu"]');
-  var aboutMenu = document.getElementById('lk-about-menu');
-  if (aboutBtn && aboutMenu) {
-    var setOpen = function (open) {
-      aboutBtn.setAttribute('aria-expanded', String(open));
-      aboutMenu.hidden = !open;
+  // Header dropdowns (About, Classes). Opening one closes the others.
+  var dropdowns = [];
+  document.querySelectorAll('.lk-dropdown > button[aria-controls]').forEach(function (btn) {
+    var menu = document.getElementById(btn.getAttribute('aria-controls'));
+    if (!menu) return;
+    var dd = {
+      btn: btn,
+      menu: menu,
+      set: function (open) {
+        btn.setAttribute('aria-expanded', String(open));
+        menu.hidden = !open;
+      },
     };
-    aboutBtn.addEventListener('click', function () {
-      setOpen(aboutBtn.getAttribute('aria-expanded') !== 'true');
+    dropdowns.push(dd);
+    btn.addEventListener('click', function () {
+      var open = btn.getAttribute('aria-expanded') !== 'true';
+      dropdowns.forEach(function (other) { if (other !== dd) other.set(false); });
+      dd.set(open);
     });
-    document.addEventListener('click', function (e) {
-      if (!aboutBtn.contains(e.target) && !aboutMenu.contains(e.target)) setOpen(false);
+  });
+  document.addEventListener('click', function (e) {
+    dropdowns.forEach(function (dd) {
+      if (!dd.btn.contains(e.target) && !dd.menu.contains(e.target)) dd.set(false);
     });
-    document.addEventListener('keydown', function (e) {
-      if (e.key === 'Escape' && aboutBtn.getAttribute('aria-expanded') === 'true') {
-        setOpen(false);
-        aboutBtn.focus();
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key !== 'Escape') return;
+    dropdowns.forEach(function (dd) {
+      if (dd.btn.getAttribute('aria-expanded') === 'true') {
+        dd.set(false);
+        dd.btn.focus();
       }
     });
-  }
+  });
 
   // Pill filters: buttons in [data-filter] show only items whose data-key matches.
   document.querySelectorAll('[data-filter]').forEach(function (group) {

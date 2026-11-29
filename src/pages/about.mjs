@@ -25,27 +25,6 @@ export const dict = {
       { name: 'Анна Толстая', role: 'Педагог · техника Александера', ini: 'АТ', photo: 'team/anna-tolstaya.jpg' },
       { name: 'Лена Драйс', role: 'Секретарь', ini: 'ЛД' },
     ],
-    calTitle: 'Календарь 2026–2027',
-    cal: [
-      { k: 'I семестр', v: '15 сентября – 30 января' },
-      { k: 'Зимние каникулы', v: '31 января – 7 февраля' },
-      { k: 'II семестр', v: '8 февраля – 19 июня' },
-      { k: 'Нет занятий', v: '26 ноября, 25 и 31 декабря, 1 января' },
-      { k: 'Зимний концерт (старшие)', v: '24 января · репетиции 21–23 января' },
-      { k: 'Летний концерт (младшие)', v: '23 мая · репетиции 20–22 мая' },
-      { k: 'Остальные праздники', v: 'обычные учебные дни' },
-    ],
-    feeTitle: 'Оплата', feeLead: 'Стоимость одного урока при оплате за семестр или за каждое занятие отдельно.', feeCaption: 'Стоимость занятий',
-    fClass: 'Занятие', fSem: 'За семестр', fOne: 'Разово',
-    fees: [
-      { name: 'Русский язык и литература — младшие', len: '1 ч 15 мин', sem: '$40', one: '$45' },
-      { name: 'Русский язык и литература — старшие', len: '1 ч 30 мин', sem: '$50', one: '$55' },
-      { name: 'Рисование и лепка', len: '1 ч 15 мин', sem: '$40', one: '$45' },
-      { name: 'Другие групповые занятия', len: '1 ч 15 мин', sem: '$30', one: '$35' },
-    ],
-    extraTitle: 'Дополнительные взносы',
-    extras: ['Материалы, русский язык: $150 за семестр (призы, копии, реквизит, костюмы)', 'Материалы, рисование и лепка: $130 за семестр', 'Репетиции и концерт: $130 (младшие) или $150 (старшие)'],
-    rulesLink: 'Правила оплаты и пропусков',
   },
   en: {
     metaTitle: 'About the center — Lukomorie',
@@ -69,27 +48,6 @@ export const dict = {
       { name: 'Anna Tolstaya', role: 'Teacher · Alexander Technique', ini: 'AT', photo: 'team/anna-tolstaya.jpg' },
       { name: 'Lena Drays', role: 'Office', ini: 'LD' },
     ],
-    calTitle: '2026–2027 calendar',
-    cal: [
-      { k: 'Semester I', v: 'Sep 15 – Jan 30' },
-      { k: 'Winter break', v: 'Jan 31 – Feb 7' },
-      { k: 'Semester II', v: 'Feb 8 – Jun 19' },
-      { k: 'No classes', v: 'Nov 26, Dec 25, Dec 31, Jan 1' },
-      { k: 'Winter concert (older groups)', v: 'Jan 24 · rehearsals Jan 21–23' },
-      { k: 'Summer concert (younger groups)', v: 'May 23 · rehearsals May 20–22' },
-      { k: 'All other holidays', v: 'regular class days' },
-    ],
-    feeTitle: 'Tuition', feeLead: 'Price per lesson, paid for the whole semester or lesson by lesson.', feeCaption: 'Tuition per lesson',
-    fClass: 'Class', fSem: 'Per semester', fOne: 'Per lesson',
-    fees: [
-      { name: 'Russian language & literature — younger', len: '75 min', sem: '$40', one: '$45' },
-      { name: 'Russian language & literature — older', len: '90 min', sem: '$50', one: '$55' },
-      { name: 'Drawing & clay modeling', len: '75 min', sem: '$40', one: '$45' },
-      { name: 'Other group classes', len: '75 min', sem: '$30', one: '$35' },
-    ],
-    extraTitle: 'Additional fees',
-    extras: ['Materials, Russian classes: $150 per semester (prizes, copies, props, costumes)', 'Materials, drawing & clay: $130 per semester', 'Rehearsals & concert: $130 (younger) or $150 (older)'],
-    rulesLink: 'Payment & absence policies',
   },
 };
 
@@ -132,42 +90,5 @@ ${s.photo
 </ul>
 </div>
 </section>
-
-<div class="lk-wrap lk-section lk-grid lk-grid-440" style="align-items:start">
-<section aria-labelledby="cal-title" id="calendar" class="lk-panel">
-<h2 id="cal-title" class="lk-h2-sm">${esc(t.calTitle)}</h2>
-<dl class="lk-cal">
-${map(t.cal, (c) => `<div><dt>${esc(c.k)}</dt><dd>${esc(c.v)}</dd></div>`)}
-</dl>
-</section>
-<section aria-labelledby="fee-title" id="tuition" class="lk-stack">
-<h2 id="fee-title" class="lk-h2-sm">${esc(t.feeTitle)}</h2>
-<p class="lk-small-muted" style="margin:0">${esc(t.feeLead)}</p>
-<div class="lk-table-box lk-table-box-white">
-<table class="lk-table lk-fee">
-<caption class="lk-visually-hidden">${esc(t.feeCaption)}</caption>
-<thead>
-<tr>
-<th scope="col">${esc(t.fClass)}</th>
-<th scope="col">${esc(t.fSem)}</th>
-<th scope="col">${esc(t.fOne)}</th>
-</tr>
-</thead>
-<tbody>
-${map(t.fees, (f) => `<tr>
-<th scope="row">${esc(f.name)}<span>${esc(f.len)}</span></th>
-<td class="lk-num" style="font-weight:700">${esc(f.sem)}</td>
-<td class="lk-num">${esc(f.one)}</td>
-</tr>`)}
-</tbody>
-</table>
-</div>
-<h3 class="lk-h3-sm" style="margin-top:8px">${esc(t.extraTitle)}</h3>
-<ul class="lk-bullets">
-${map(t.extras, (x) => `<li>${esc(x)}</li>`)}
-</ul>
-<a href="${P.to('rules')}" class="lk-more">${esc(t.rulesLink)} →</a>
-</section>
-</div>
 `;
 }

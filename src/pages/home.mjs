@@ -42,7 +42,7 @@ export const dict = {
       { d: '8 февраля', iso: '2027-02-08', l: 'Начало второго семестра' },
       { d: '23 мая', iso: '2027-05-23', l: 'Летний концерт младших групп' },
     ],
-    datesAll: 'Полный календарь и оплата',
+    datesAll: 'Полный календарь',
     dirEyebrow: 'Основатель и директор',
     dirName: 'Людмила Старобинец',
     dirBio: 'Актриса, чтец и телеведущая, в 1996 году Людмила открыла в Бостоне класс русского языка, литературы и основ артистизма для русскоязычных детей. Из этого класса выросло «Лукоморье», выпустившее уже не одно поколение учеников.',
@@ -90,7 +90,7 @@ export const dict = {
       { d: 'Feb 8', iso: '2027-02-08', l: 'Second semester begins' },
       { d: 'May 23', iso: '2027-05-23', l: 'Summer concert, younger groups' },
     ],
-    datesAll: 'Full calendar & tuition',
+    datesAll: 'Full calendar',
     dirEyebrow: 'Founder & director',
     dirName: 'Lyudmila Starobinets',
     dirBio: 'An actress, reciter and TV host, Lyudmila opened a class in Russian language, literature and the fundamentals of performance for Russian-speaking children in Boston in 1996. That class grew into Lukomorie, which has since graduated generation after generation of students.',
@@ -212,7 +212,7 @@ ${map(t.approach, (a) => `<li>
 <ol class="lk-dates">
 ${map(t.dates, (d) => `<li><time datetime="${d.iso}">${esc(d.d)}</time><span>${esc(d.l)}</span></li>`)}
 </ol>
-<a href="${P.to('about', '#calendar')}" class="lk-more" style="margin-top:12px">${esc(t.datesAll)} →</a>
+<a href="${P.to('schedule', '#calendar')}" class="lk-more" style="margin-top:12px">${esc(t.datesAll)} →</a>
 </section>
 <section aria-labelledby="press-title" class="lk-panel lk-press-panel">
 <h2 id="press-title" class="lk-h2-sm">${esc(t.pressTitle)}</h2>

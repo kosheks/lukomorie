@@ -9,6 +9,16 @@ export const dict = {
     title: 'Расписание',
     lead: 'Учебный год 2026–2027: первый семестр — 15 сентября – 30 января, второй — 8 февраля – 19 июня. Нажмите на день недели, чтобы оставить только его занятия.',
     classesLink: 'Описание всех программ',
+    calTitle: 'Календарь 2026–2027',
+    cal: [
+      { k: 'I семестр', v: '15 сентября – 30 января' },
+      { k: 'Зимние каникулы', v: '31 января – 7 февраля' },
+      { k: 'II семестр', v: '8 февраля – 19 июня' },
+      { k: 'Нет занятий', v: '26 ноября, 25 и 31 декабря, 1 января' },
+      { k: 'Зимний концерт (старшие)', v: '24 января · репетиции 21–23 января' },
+      { k: 'Летний концерт (младшие)', v: '23 мая · репетиции 20–22 мая' },
+      { k: 'Остальные праздники', v: 'обычные учебные дни' },
+    ],
     crumbLabel: 'Навигационная цепочка',
     home: 'Главная',
     schedTitle: 'Занятия по дням недели',
@@ -43,6 +53,16 @@ export const dict = {
     title: 'Schedule',
     lead: '2026–2027 school year: Semester I runs Sep 15 – Jan 30, Semester II Feb 8 – Jun 19. Pick a day to show only that day’s classes.',
     classesLink: 'About all our programs',
+    calTitle: '2026–2027 calendar',
+    cal: [
+      { k: 'Semester I', v: 'Sep 15 – Jan 30' },
+      { k: 'Winter break', v: 'Jan 31 – Feb 7' },
+      { k: 'Semester II', v: 'Feb 8 – Jun 19' },
+      { k: 'No classes', v: 'Nov 26, Dec 25, Dec 31, Jan 1' },
+      { k: 'Winter concert (older groups)', v: 'Jan 24 · rehearsals Jan 21–23' },
+      { k: 'Summer concert (younger groups)', v: 'May 23 · rehearsals May 20–22' },
+      { k: 'All other holidays', v: 'regular class days' },
+    ],
     crumbLabel: 'Breadcrumb',
     home: 'Home',
     schedTitle: 'Classes by day',
@@ -161,5 +181,13 @@ ${map(t.parallel, (x) => `<li>${esc(x)}</li>`)}
 </div>
 </section>
 
+<section aria-labelledby="cal-title" id="calendar" class="lk-wrap lk-section">
+<div class="lk-panel lk-cal-panel">
+<h2 id="cal-title" class="lk-h2-sm">${esc(t.calTitle)}</h2>
+<dl class="lk-cal">
+${map(t.cal, (c) => `<div><dt>${esc(c.k)}</dt><dd>${esc(c.v)}</dd></div>`)}
+</dl>
+</div>
+</section>
 `;
 }
