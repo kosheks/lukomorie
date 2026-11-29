@@ -45,7 +45,6 @@ export const dict = {
       { d: '23 мая', iso: '2027-05-23', l: 'Летний концерт младших групп' },
     ],
     datesAll: 'Полный календарь и оплата',
-    photoPh: 'Место для фотографии Людмилы Старобинец', photoShort: 'Фото',
     dirEyebrow: 'Основатель и директор',
     dirName: 'Людмила Старобинец',
     dirBio: 'Актриса, чтец и телеведущая, в 1996 году Людмила открыла в Бостоне класс русского языка, литературы и основ артистизма для русскоязычных детей. Из этого класса выросло «Лукоморье», выпустившее уже не одно поколение учеников.',
@@ -101,7 +100,6 @@ export const dict = {
       { d: 'May 23', iso: '2027-05-23', l: 'Summer concert, younger groups' },
     ],
     datesAll: 'Full calendar & tuition',
-    photoPh: 'Placeholder for a photo of Lyudmila Starobinets', photoShort: 'Photo',
     dirEyebrow: 'Founder & director',
     dirName: 'Lyudmila Starobinets',
     dirBio: 'An actress, reciter and TV host, Lyudmila opened a class in Russian language, literature and the fundamentals of performance for Russian-speaking children in Boston in 1996. That class grew into Lukomorie, which has since graduated generation after generation of students.',
@@ -213,7 +211,7 @@ ${map(t.dates, (d) => `<li><time datetime="${d.iso}">${esc(d.d)}</time><span>${e
 </section>
 <section aria-labelledby="director-title" class="lk-panel lk-panel-dark lk-director">
 <div class="lk-director-head">
-<div role="img" aria-label="${esc(t.photoPh)}" class="lk-director-photo">${esc(t.photoShort)}</div>
+<img src="${P.asset('team/lyudmila-starobinets.jpg')}" alt="${esc(t.dirName)}" width="112" height="112" class="lk-director-photo lk-director-img">
 <div>
 <p class="lk-eyebrow lk-eyebrow-amber">${esc(t.dirEyebrow)}</p>
 <h2 id="director-title" class="lk-h2-sm" style="color:#FBF6EC;margin-top:6px">${esc(t.dirName)}</h2>

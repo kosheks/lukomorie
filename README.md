@@ -56,5 +56,9 @@ its content: the full schedule, all media and every policy expanded.
 
 ## Still to swap in
 
-- Real photos for the gallery, teachers and director (placeholders are marked with dashed borders)
+- Real photos for the home page hero and the photo/video gallery (placeholders are marked with dashed borders)
+- A photo of Лена Драйс (the old site had none); a sharper photo of Наталья Щукина would also help
+
+Teacher portraits live in `src/assets/team/` (320×320 JPEGs, cropped from the photos on the old
+lukomorieschool.com staff page).
 - Confirm the "Other group classes" price ($30 vs $40: the current site lists both)
