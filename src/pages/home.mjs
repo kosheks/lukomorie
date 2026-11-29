@@ -1,4 +1,4 @@
-import { esc, map, ENROLL } from '../lib.mjs';
+import { esc, map } from '../lib.mjs';
 
 export const page = 'home';
 
@@ -8,7 +8,7 @@ export const dict = {
     metaDesc: 'Русский язык, литература, театр, рисование и лепка для детей 2,5–18 лет в Большом Бостоне. С 1996 года.',
     h1: 'Русский язык, литература и театр для детей',
     lead: 'Уже тридцать лет «Лукоморье» помогает детям из русскоязычных семей Большого Бостона свободно говорить, читать и писать по-русски, полюбить литературу и смело выходить на сцену.',
-    cta1: 'Записаться на 2026–2027 год',
+
     cta2: 'Наши классы',
     facts: [{ n: '1996', l: 'год основания' }, { n: '2,5–18', l: 'возраст учеников' }, { n: '14', l: 'лет обучения в программе' }],
     newsLabel: 'Объявление',
@@ -50,18 +50,13 @@ export const dict = {
     pressTitle: 'О нас пишут',
     press: [{ name: 'Русская Америка', meta: 'Бостон · 2010' }, { name: 'Новые известия', meta: 'Москва · 2009' }, { name: 'Кругозор', meta: 'журнал · 2009' }, { name: 'Русская реклама', meta: '2009' }],
     pressLink: 'Читать статьи',
-    thEyebrow: 'Спектакли', thTitle: '«Театр на крыше»',
-    thText: 'Информация о постановках, афиша и заказ билетов — на сайте театра.',
-    thLink: 'theaterontheroof.com',
-    visEyebrow: 'Приходите знакомиться', visTitle: 'Как нас найти',
-    visZoom: 'Можно заниматься и онлайн: при необходимости ученик подключается к уроку по Zoom.',
   },
   en: {
     metaTitle: 'Lukomorie — Children’s Center for Science & the Arts, Needham MA',
     metaDesc: 'Russian language, literature, theater, drawing and clay for children ages 2.5–18 in Greater Boston. Since 1996.',
     h1: 'Russian language, literature and theater for children',
     lead: 'For thirty years Lukomorie has helped children from Russian-speaking families across Greater Boston speak, read and write Russian with confidence, fall in love with its literature, and step onto the stage.',
-    cta1: 'Enroll for 2026–2027',
+
     cta2: 'Our classes',
     facts: [{ n: '1996', l: 'founded' }, { n: '2.5–18', l: 'student ages' }, { n: '14', l: 'years of curriculum' }],
     newsLabel: 'Announcement',
@@ -103,11 +98,6 @@ export const dict = {
     pressTitle: 'In the press',
     press: [{ name: 'Русская Америка', meta: 'Russian America · Boston · 2010' }, { name: 'Новые известия', meta: 'Novye Izvestia · Moscow · 2009' }, { name: 'Кругозор', meta: 'Krugozor magazine · 2009' }, { name: 'Русская реклама', meta: 'Russkaya Reklama · 2009' }],
     pressLink: 'Read the articles',
-    thEyebrow: 'Performances', thTitle: 'Theater on the Roof',
-    thText: 'Productions, the season poster and tickets are on the theater’s website.',
-    thLink: 'theaterontheroof.com',
-    visEyebrow: 'Come visit', visTitle: 'Find us',
-    visZoom: 'Classes can also be joined online — students can connect to a lesson over Zoom when needed.',
   },
 };
 
@@ -199,7 +189,7 @@ ${map(t.approach, (a) => `<li>
 </div>
 </section>
 
-<div class="lk-wrap lk-section">
+<div class="lk-wrap lk-section lk-grid lk-grid-440 lk-dates-press">
 <section aria-labelledby="dates-title" class="lk-panel lk-dates-panel">
 <h2 id="dates-title" class="lk-h2-sm">${esc(t.datesTitle)}</h2>
 <p class="lk-small-muted" style="margin:8px 0 24px">${esc(t.datesLead)}</p>
@@ -208,36 +198,12 @@ ${map(t.dates, (d) => `<li><time datetime="${d.iso}">${esc(d.d)}</time><span>${e
 </ol>
 <a href="${P.to('about', '#calendar')}" class="lk-more" style="margin-top:12px">${esc(t.datesAll)} →</a>
 </section>
-</div>
-
-<section aria-labelledby="press-title" class="lk-pressbar">
-<div class="lk-wrap lk-pressbar-in">
-<h2 id="press-title">${esc(t.pressTitle)}</h2>
-<ul>
+<section aria-labelledby="press-title" class="lk-panel lk-press-panel">
+<h2 id="press-title" class="lk-h2-sm">${esc(t.pressTitle)}</h2>
+<ul class="lk-press-mini">
 ${map(t.press, (p) => `<li><span lang="ru">${esc(p.name)}</span><span>${esc(p.meta)}</span></li>`)}
 </ul>
-<a href="${P.to('news', '#press')}" class="lk-more">${esc(t.pressLink)} →</a>
-</div>
-</section>
-
-<div class="lk-wrap lk-section lk-grid lk-grid-460">
-<section aria-labelledby="theater-title" class="lk-panel lk-panel-brown lk-theater">
-<svg aria-hidden="true" width="120" height="120" viewBox="0 0 24 24" fill="none" stroke="#4A382B" stroke-width="1.2" class="lk-theater-art"><path d="M3 21l9-16 9 16"></path><path d="M7 21v-5h10v5"></path><path d="M3 8h18"></path></svg>
-<p class="lk-eyebrow lk-eyebrow-amber">${esc(t.thEyebrow)}</p>
-<h2 id="theater-title" class="lk-h2-md" style="color:#FBF6EC">${esc(t.thTitle)}</h2>
-<p style="margin:0;color:#E3D7C4;max-width:30em">${esc(t.thText)}</p>
-<div><a class="lk-btn lk-btn-light" href="http://theaterontheroof.com/">${esc(t.thLink)} <span aria-hidden="true">↗</span></a></div>
-</section>
-<section aria-labelledby="visit-title" class="lk-panel lk-stack">
-<p class="lk-eyebrow lk-eyebrow-brick">${esc(t.visEyebrow)}</p>
-<h2 id="visit-title" class="lk-h2-md">${esc(t.visTitle)}</h2>
-<address class="lk-address">
-<span>50 Kearney Road, Needham, MA 02494</span>
-<a href="tel:+17814444300">781-444-4300</a>
-<a href="mailto:lukocenter@gmail.com">lukocenter@gmail.com</a>
-</address>
-<p class="lk-small-muted" style="margin:0">${esc(t.visZoom)}</p>
-<div><a class="lk-btn" href="${ENROLL}">${esc(t.cta1)}</a></div>
+<a href="${P.to('news', '#press')}" class="lk-more" style="margin-top:12px">${esc(t.pressLink)} →</a>
 </section>
 </div>
 `;

@@ -97,9 +97,9 @@ ${map(items, (i) => `<li><a href="${i.href}" class="lk-nav"${i.key === active ? 
 }
 
 const FOOTER = {
-  ru: { contact: 'Контакты', theater: '«Театр на крыше»', theaterText: 'Информация о постановках, афиша и заказ билетов.', director: 'Людмила Старобинец', directorText: 'Директор и творческий руководитель научно-эстетического центра «Лукоморье».', sections: 'Разделы', legal: 'Детский научно-эстетический центр «Лукоморье»',
+  ru: { contact: 'Приходите знакомиться', zoom: 'Можно заниматься и онлайн: при необходимости ученик подключается к уроку по Zoom.', theater: '«Театр на крыше»', theaterText: 'Информация о постановках, афиша и заказ билетов.', sections: 'Разделы', legal: 'Детский научно-эстетический центр «Лукоморье»',
     links: [['О центре', 'about'], ['Классы', 'classes'], ['Расписание', 'schedule'], ['Правила', 'rules'], ['Новости', 'news']] },
-  en: { contact: 'Contact', theater: 'Theater on the Roof', theaterText: 'Productions, the season poster and ticket orders.', director: 'Lyudmila Starobinets', directorText: 'Director and artistic leader of the Lukomorie Children’s Center for Science & the Arts.', sections: 'Explore', legal: 'Lukomorie Children’s Center for Science & the Arts',
+  en: { contact: 'Come visit', zoom: 'Classes can also be joined online: students can connect to a lesson over Zoom when needed.', theater: 'Theater on the Roof', theaterText: 'Productions, the season poster and ticket orders.', sections: 'Explore', legal: 'Lukomorie Children’s Center for Science & the Arts',
     links: [['About', 'about'], ['Classes', 'classes'], ['Schedule', 'schedule'], ['Policies', 'rules'], ['News', 'news']] },
 };
 
@@ -114,15 +114,12 @@ function footer(lang, P) {
 <a href="tel:+17814444300">781-444-4300</a>
 <a href="mailto:lukocenter@gmail.com">lukocenter@gmail.com</a>
 </address>
+<p class="lk-footer-note">${esc(t.zoom)}</p>
 </section>
 <section aria-labelledby="ft-theater">
 <h2 id="ft-theater">${esc(t.theater)}</h2>
 <p>${esc(t.theaterText)}</p>
 <a href="http://theaterontheroof.com/" class="lk-tall">theaterontheroof.com <span aria-hidden="true">&#160;↗</span></a>
-</section>
-<section aria-labelledby="ft-director">
-<h2 id="ft-director">${esc(t.director)}</h2>
-<p>${esc(t.directorText)}</p>
 </section>
 <nav aria-labelledby="ft-nav">
 <h2 id="ft-nav">${esc(t.sections)}</h2>
