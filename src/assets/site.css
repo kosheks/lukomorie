@@ -404,6 +404,12 @@ html:not(.js) .lk-burger { display: none; }
 
 @media (max-width: 560px) {
   /* Phones: 16px side margin on every section */
+  /* Tuition table fits the phone screen: no sideways scrolling */
+  .lk-fee { min-width: 0; font-size: 15px; line-height: 22px; }
+  .lk-fee th, .lk-fee td { padding: 12px 10px; }
+  .lk-fee thead th { font-size: 12px; letter-spacing: .02em; line-height: 16px; }
+  .lk-fee tbody th span { font-size: 13px; }
+  .lk-fee td { white-space: nowrap; }
   .lk-wrap, .lk-wrap.lk-grid { padding-inline: 16px; }
   .lk-press-body { grid-column: auto; }
   .lk-logo { width: 200px; }
