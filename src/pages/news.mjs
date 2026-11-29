@@ -11,6 +11,22 @@ export const dict = {
     newsTitle: 'Новости',
     news: [
       {
+        iso: '2027-01-24', date: '24 января 2027', tag: 'Концерт',
+        title: 'Зимний концерт старших групп',
+        body: ['Старшие группы выступают на зимнем концерте в воскресенье, 24 января.'],
+        list: ['Репетиции: 21, 22 и 23 января (четверг – суббота)', 'Концерт: 24 января (воскресенье)'],
+        after: ['Участие в репетициях и концерте для старших групп — $150. Подробности — в правилах.'],
+        more: true,
+      },
+      {
+        iso: '2027-05-23', date: '23 мая 2027', tag: 'Концерт',
+        title: 'Летний концерт младших групп',
+        body: ['Младшие группы выступают на летнем концерте в воскресенье, 23 мая.'],
+        list: ['Репетиции: 20, 21 и 22 мая (четверг – суббота)', 'Концерт: 23 мая (воскресенье)'],
+        after: ['Участие в репетициях и концерте для младших групп — $130. Подробности — в правилах.'],
+        more: true,
+      },
+      {
         iso: '2026-07-01', date: '1 июля 2026', tag: 'Набор',
         title: 'Спешите записываться на новый учебный год!',
         body: [
@@ -41,6 +57,22 @@ export const dict = {
     title: 'News & press',
     newsTitle: 'News',
     news: [
+      {
+        iso: '2027-01-24', date: 'January 24, 2027', tag: 'Concert',
+        title: 'Winter concert, older groups',
+        body: ['Our older groups perform at the winter concert on Sunday, January 24.'],
+        list: ['Rehearsals: January 21, 22 and 23 (Thursday – Saturday)', 'Concert: January 24 (Sunday)'],
+        after: ['The rehearsals and concert fee for older groups is $150. See our policies for details.'],
+        more: true,
+      },
+      {
+        iso: '2027-05-23', date: 'May 23, 2027', tag: 'Concert',
+        title: 'Summer concert, younger groups',
+        body: ['Our younger groups perform at the summer concert on Sunday, May 23.'],
+        list: ['Rehearsals: May 20, 21 and 22 (Thursday – Saturday)', 'Concert: May 23 (Sunday)'],
+        after: ['The rehearsals and concert fee for younger groups is $130. See our policies for details.'],
+        more: true,
+      },
       {
         iso: '2026-07-01', date: 'July 1, 2026', tag: 'Enrollment',
         title: 'Sign up for the new school year!',
@@ -82,6 +114,7 @@ ${map(n.body, (p) => `<p>${esc(p)}</p>`)}
 ${n.list ? `<ul class="lk-bullets">${map(n.list, (x) => `<li>${esc(x)}</li>`)}</ul>` : ''}
 ${map(n.after || [], (p) => `<p>${esc(p)}</p>`)}
 ${n.cta ? `<div class="lk-actions"><a class="lk-btn" href="${ENROLL}">${esc(n.cta)}</a><a class="lk-more" href="${P.to('rules')}">${esc(t.rulesLink)} →</a></div>` : ''}
+${!n.cta && n.more ? `<a class="lk-more" href="${P.to('rules', '#rules-title')}">${esc(t.rulesLink)} →</a>` : ''}
 </article>
 </li>`)}
 </ol>

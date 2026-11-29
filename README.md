@@ -20,8 +20,8 @@ The build writes Russian pages to the site root (`index.html`, `classes.html`,
 `schedule.html`, `about.html`, `rules.html`, `news.html`) and English pages to `en/`. The
 Русский / English switch in the top bar links between the two versions of a page.
 
-To add a news story, add an entry at the top of the `news` list in `src/pages/news.mjs`
-(both `ru` and `en`), with its date.
+To add a news story, add an entry to the `news` list in `src/pages/news.mjs` (both `ru` and
+`en`), with its date. Upcoming events go first, soonest first; past announcements follow.
 
 To change any text, edit the `ru` or `en` block at the top of the page's file in
 `src/pages/`. The header and footer text lives in `src/lib.mjs`.
