@@ -56,7 +56,7 @@ a:hover { color: var(--brick-dark); }
 a:focus-visible, button:focus-visible { outline: 3px solid var(--amber); outline-offset: 3px; border-radius: 8px; }
 [id] { scroll-margin-top: 16px; }
 
-.lk-wrap { max-width: 1200px; margin-inline: auto; padding-inline: clamp(20px, 5vw, 48px); }
+.lk-wrap { max-width: 1200px; margin-inline: auto; padding-inline: clamp(16px, 5vw, 48px); }
 .lk-section { padding-block: clamp(56px, 7.5vw, 104px); }
 .lk-visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
@@ -66,7 +66,7 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--amber); outline
 /* Grids and stacks */
 .lk-grid { list-style: none; margin: 0; padding: 0; display: grid; gap: 24px; }
 /* A grid that is also a page-width wrapper keeps the wrapper's centering and side padding */
-.lk-wrap.lk-grid { margin-inline: auto; padding-inline: clamp(20px, 5vw, 48px); }
+.lk-wrap.lk-grid { margin-inline: auto; padding-inline: clamp(16px, 5vw, 48px); }
 .lk-wrap.lk-grid.lk-section { padding-block: clamp(56px, 7.5vw, 104px); }
 .lk-grid-240 { grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 32px; }
 .lk-grid-250 { grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); }
@@ -395,6 +395,8 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--amber); outline
 html:not(.js) .lk-burger { display: none; }
 
 @media (max-width: 560px) {
+  /* Phones: 16px side margin on every section */
+  .lk-wrap, .lk-wrap.lk-grid { padding-inline: 16px; }
   .lk-press-body { grid-column: auto; }
   .lk-logo { width: 200px; }
   .lk-tagline { font-size: 12px; line-height: 16px; max-width: 220px; }
