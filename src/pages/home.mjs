@@ -6,7 +6,6 @@ export const dict = {
   ru: {
     metaTitle: 'Лукоморье — детский научно-эстетический центр в Нидеме',
     metaDesc: 'Русский язык, литература, театр, рисование и лепка для детей 2,5–18 лет в Большом Бостоне. С 1996 года.',
-    eyebrow: 'Детский научно-эстетический центр · с 1996 года',
     h1: 'Русский язык, литература и театр для детей',
     lead: 'Уже тридцать лет «Лукоморье» помогает детям из русскоязычных семей Большого Бостона свободно говорить, читать и писать по-русски, полюбить литературу и смело выходить на сцену.',
     cta1: 'Записаться на 2026–2027 год',
@@ -60,7 +59,6 @@ export const dict = {
   en: {
     metaTitle: 'Lukomorie — Children’s Center for Science & the Arts, Needham MA',
     metaDesc: 'Russian language, literature, theater, drawing and clay for children ages 2.5–18 in Greater Boston. Since 1996.',
-    eyebrow: 'Children’s Center for Science & the Arts · since 1996',
     h1: 'Russian language, literature and theater for children',
     lead: 'For thirty years Lukomorie has helped children from Russian-speaking families across Greater Boston speak, read and write Russian with confidence, fall in love with its literature, and step onto the stage.',
     cta1: 'Enroll for 2026–2027',
@@ -133,9 +131,8 @@ export function render(t, lang, P) {
 <circle cx="980" cy="40" r="2" fill="#8FD46A" opacity=".5"></circle>
 <path d="M0 600 C 300 560 520 640 820 600 S 1260 560 1440 600 V 640 H 0 Z" fill="#0B1A15"></path>
 </svg>
-<div class="lk-wrap lk-hero-grid">
+<div class="lk-wrap lk-hero-grid lk-hero-home">
 <div>
-<p class="lk-eyebrow lk-eyebrow-amber">${esc(t.eyebrow)}</p>
 <h1 id="hero-title" class="lk-hero-title">${esc(t.h1)}</h1>
 <p class="lk-hero-lead">${esc(t.lead)}</p>
 <div class="lk-actions">
