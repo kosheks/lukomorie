@@ -111,9 +111,9 @@ ${map(items, (i) => `<li><a href="${i.href}" class="lk-nav"${i.key === active ? 
 }
 
 const FOOTER = {
-  ru: { contact: 'Приходите знакомиться', zoom: 'Можно заниматься и онлайн: при необходимости ученик подключается к уроку по Zoom.', theater: '«Театр на крыше»', theaterText: 'Информация о постановках, афиша и заказ билетов.', sections: 'Разделы', legal: 'Детский научно-эстетический центр «Лукоморье»',
+  ru: { contact: 'Приходите знакомиться', theater: '«Театр на крыше»', theaterText: 'Информация о постановках, афиша и заказ билетов.', sections: 'Разделы', legal: 'Детский научно-эстетический центр «Лукоморье»',
     links: [['О центре', 'about'], ['Наши учителя', 'teachers'], ['Правила', 'rules'], ['Классы', 'classes'], ['Расписание', 'schedule'], ['Оплата', 'tuition'], ['Новости', 'news']] },
-  en: { contact: 'Come visit', zoom: 'Classes can also be joined online: students can connect to a lesson over Zoom when needed.', theater: 'Theater on the Roof', theaterText: 'Productions, the season poster and ticket orders.', sections: 'Explore', legal: 'Lukomorie Children’s Center for Science & the Arts',
+  en: { contact: 'Come visit', theater: 'Theater on the Roof', theaterText: 'Productions, the season poster and ticket orders.', sections: 'Explore', legal: 'Lukomorie Children’s Center for Science & the Arts',
     links: [['About', 'about'], ['Our teachers', 'teachers'], ['Policies', 'rules'], ['Classes', 'classes'], ['Schedule', 'schedule'], ['Tuition', 'tuition'], ['News', 'news']] },
 };
 
@@ -128,7 +128,6 @@ function footer(lang, P) {
 <a href="tel:+17814444300">781-444-4300</a>
 <a href="mailto:lukocenter@gmail.com">lukocenter@gmail.com</a>
 </address>
-<p class="lk-footer-note">${esc(t.zoom)}</p>
 </section>
 <section aria-labelledby="ft-theater">
 <h2 id="ft-theater">${esc(t.theater)}</h2>

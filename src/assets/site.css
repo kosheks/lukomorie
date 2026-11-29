@@ -150,7 +150,6 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--amber); outline
 /* Footer */
 .lk-footer { background: var(--forest); color: var(--on-dark); }
 .lk-footer-grid { padding-block: 64px 48px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 40px 56px; }
-.lk-footer-note { margin-top: 14px !important; font-size: 16px; line-height: 26px; color: #B9C4B5; max-width: 26em; }
 .lk-footer h2 { margin: 0 0 14px; font-size: 22px; line-height: 30px; color: var(--amber); }
 .lk-footer p { margin: 0 0 10px; }
 .lk-footer a { color: var(--parchment); }
@@ -234,7 +233,6 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--amber); outline
 .lk-prog p { margin: 0; }
 .lk-prog-ages { font-size: 15px; font-weight: 600; color: var(--green); }
 .lk-prog-desc { color: var(--muted); flex-grow: 1; }
-.lk-prog-meta { font-size: 15px; color: var(--muted-2); border-top: 1px solid var(--line-2); padding-top: 14px; }
 .lk-prog-top { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 16px; align-items: baseline; }
 .lk-chip { font-size: 15px; font-weight: 600; color: var(--green); background: #E4EEDD; border-radius: 999px; padding: 4px 12px; }
 .lk-kv { margin: 8px 0 0; display: grid; grid-template-columns: auto 1fr; gap: 4px 16px; }
