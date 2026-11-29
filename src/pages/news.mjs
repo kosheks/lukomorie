@@ -4,22 +4,27 @@ export const page = 'news';
 
 export const dict = {
   ru: {
-    metaTitle: 'Новости, фото и пресса — Лукоморье',
-    metaDesc: 'Новости «Лукоморья», фото и видео с концертов и занятий, статьи о нас в прессе.',
+    metaTitle: 'Новости и пресса — Лукоморье',
+    metaDesc: 'Новости «Лукоморья» и статьи о нас в прессе.',
     crumbLabel: 'Навигационная цепочка', home: 'Главная',
-    title: 'Новости, фото и пресса',
-    n1Tag: 'Набор', n1Title: 'Спешите записываться на новый учебный год!', n1Text: 'Открыта запись в классы на 2026–2027 учебный год. Напишите нам, чтобы записаться или подобрать группу.', n1Btn: 'Записаться',
-    n2Tag: 'Спектакли', n2Title: '«Театр на крыше»', n2Text: 'Информация о постановках, афиша и заказ билетов — на сайте театра.',
-    mediaTitle: 'Фото и видео', mediaLead: 'Концерты, спектакли и обычные учебные дни.', mediaFilter: 'Показать',
-    tabs: { all: 'Всё', photo: 'Фото', video: 'Видео' },
-    media: [
-      { k: 'photo', ph: 'Место для фото', cap: 'Зимний концерт', alt: 'Место для фото: зимний концерт' },
-      { k: 'video', ph: 'Место для видео', cap: 'Спектакль старшей группы', alt: 'Место для видео: спектакль старшей группы' },
-      { k: 'photo', ph: 'Место для фото', cap: 'Урок рисования и лепки', alt: 'Место для фото: урок рисования и лепки' },
-      { k: 'photo', ph: 'Место для фото', cap: 'Малыши в «Егозе»', alt: 'Место для фото: занятие «Егоза»' },
-      { k: 'video', ph: 'Место для видео', cap: 'Летний концерт младших групп', alt: 'Место для видео: летний концерт' },
-      { k: 'photo', ph: 'Место для фото', cap: 'За кулисами', alt: 'Место для фото: за кулисами' },
+    title: 'Новости и пресса',
+    newsTitle: 'Новости',
+    news: [
+      {
+        iso: '2026-07-01', date: '1 июля 2026', tag: 'Набор',
+        title: 'Спешите записываться на новый учебный год!',
+        body: [
+          'Детский научно-эстетический центр «Лукоморье» объявляет набор на 2026–2027 учебный год, который начнётся 15 сентября, во все классы:',
+        ],
+        list: ['Русский язык, литература и театр', 'Рисование и лепка', 'Развивающая программа для малышей «Егоза»'],
+        after: [
+          'Классы русского языка нулевого уровня (3–5 лет) — по четвергам с 16:30 до 17:45 и по субботам с 12:30 до 13:45 с Людой Аракчеевой.',
+          'До 15 сентября каждый ученик получит письмо с днём и временем первого занятия. Пожалуйста, прочитайте наши правила.',
+        ],
+        cta: 'Записаться',
+      },
     ],
+    n2Tag: 'Спектакли', rulesLink: 'Правила', n2Title: '«Театр на крыше»', n2Text: 'Информация о постановках, афиша и заказ билетов — на сайте театра.',
     pressTitle: 'О нас пишут', pressLead: 'Статьи о «Лукоморье» в русскоязычной прессе США и России.',
     press: [
       { pub: 'Русская Америка', meta: 'Бостон · июнь 2010', title: 'Русский язык в Америке, или «В гостях у Людмилы»', sum: 'Елена Нева о том, как дети изучают язык, литературу и театр через игру.' },
@@ -30,22 +35,27 @@ export const dict = {
     letterTitle: 'Письмо Анатолия Смелянского', letterText: 'Среди наших отзывов — письмо президента Школы-студии МХАТ Анатолия Смелянского о работе «Лукоморья».',
   },
   en: {
-    metaTitle: 'News, media & press — Lukomorie',
-    metaDesc: 'Lukomorie news, photos and videos from concerts and classes, and articles about us in the press.',
+    metaTitle: 'News & press — Lukomorie',
+    metaDesc: 'Lukomorie news and articles about us in the press.',
     crumbLabel: 'Breadcrumb', home: 'Home',
-    title: 'News, media & press',
-    n1Tag: 'Enrollment', n1Title: 'Sign up for the new school year!', n1Text: 'Enrollment for 2026–2027 classes is open. Email us to register or to find the right group.', n1Btn: 'Enroll',
-    n2Tag: 'Performances', n2Title: 'Theater on the Roof', n2Text: 'Productions, the season poster and tickets are on the theater’s website.',
-    mediaTitle: 'Photo & video', mediaLead: 'Concerts, performances and everyday classes.', mediaFilter: 'Show',
-    tabs: { all: 'All', photo: 'Photos', video: 'Videos' },
-    media: [
-      { k: 'photo', ph: 'Photo placeholder', cap: 'Winter concert', alt: 'Photo placeholder: winter concert' },
-      { k: 'video', ph: 'Video placeholder', cap: 'Older group performance', alt: 'Video placeholder: older group performance' },
-      { k: 'photo', ph: 'Photo placeholder', cap: 'Drawing & clay class', alt: 'Photo placeholder: drawing and clay class' },
-      { k: 'photo', ph: 'Photo placeholder', cap: 'Toddlers at “Egoza”', alt: 'Photo placeholder: Egoza class' },
-      { k: 'video', ph: 'Video placeholder', cap: 'Summer concert, younger groups', alt: 'Video placeholder: summer concert' },
-      { k: 'photo', ph: 'Photo placeholder', cap: 'Backstage', alt: 'Photo placeholder: backstage' },
+    title: 'News & press',
+    newsTitle: 'News',
+    news: [
+      {
+        iso: '2026-07-01', date: 'July 1, 2026', tag: 'Enrollment',
+        title: 'Sign up for the new school year!',
+        body: [
+          'The Lukomorie Children’s Center for Science & the Arts is enrolling for the 2026–2027 school year, which starts on September 15, in all classes:',
+        ],
+        list: ['Russian Language, Literature & Theater', 'Drawing & Clay Modeling', '“Egoza” early development for toddlers'],
+        after: [
+          'Beginner Russian classes (ages 3–5) meet on Thursdays, 4:30–5:45 pm, and Saturdays, 12:30–1:45 pm, with Lyuda Arakcheeva.',
+          'By September 15 every student will receive an email with the day and time of their first class. Please read our policies.',
+        ],
+        cta: 'Enroll',
+      },
     ],
+    n2Tag: 'Performances', rulesLink: 'Policies', n2Title: 'Theater on the Roof', n2Text: 'Productions, the season poster and tickets are on the theater’s website.',
     pressTitle: 'In the press', pressLead: 'Articles about Lukomorie in the Russian-language press in the US and Russia (in Russian).',
     press: [
       { pub: 'Русская Америка', meta: 'Russian America · Boston · June 2010', title: 'Русский язык в Америке, или «В гостях у Людмилы»', sum: 'Elena Neva on how children learn language, literature and theater through play.' },
@@ -57,53 +67,34 @@ export const dict = {
   },
 };
 
-const VIDEO_ICON = '<svg aria-hidden="true" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#8A6E55" stroke-width="1.6" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><path d="M10 8l6 4-6 4z"></path></svg>';
-const PHOTO_ICON = '<svg aria-hidden="true" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#8A6E55" stroke-width="1.6" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"></rect><circle cx="9" cy="10" r="2"></circle><path d="M21 16l-5-5-8 8"></path></svg>';
-
 export function render(t, lang, P) {
   return `
 ${pageHead(t, P)}
 
-<div class="lk-wrap lk-section lk-grid lk-grid-460" style="gap:32px">
-<article aria-labelledby="news1" class="lk-panel lk-stack">
-<p class="lk-tagline-green">${esc(t.n1Tag)}</p>
-<h2 id="news1" class="lk-h2-news">${esc(t.n1Title)}</h2>
-<p style="margin:0;color:#3F2F23">${esc(t.n1Text)}</p>
-<div><a class="lk-btn" href="${ENROLL}">${esc(t.n1Btn)}</a></div>
+<section aria-labelledby="news-title" class="lk-wrap lk-section">
+<h2 id="news-title" class="lk-h2" style="margin-bottom:32px">${esc(t.newsTitle)}</h2>
+<ol class="lk-news-list">
+${map(t.news, (n, i) => `<li>
+<article aria-labelledby="news-${i}" class="lk-news-item">
+<p class="lk-news-meta"><time datetime="${n.iso}">${esc(n.date)}</time><span class="lk-news-tag">${esc(n.tag)}</span></p>
+<h3 id="news-${i}" class="lk-news-title">${esc(n.title)}</h3>
+${map(n.body, (p) => `<p>${esc(p)}</p>`)}
+${n.list ? `<ul class="lk-bullets">${map(n.list, (x) => `<li>${esc(x)}</li>`)}</ul>` : ''}
+${map(n.after || [], (p) => `<p>${esc(p)}</p>`)}
+${n.cta ? `<div class="lk-actions"><a class="lk-btn" href="${ENROLL}">${esc(n.cta)}</a><a class="lk-more" href="${P.to('rules')}">${esc(t.rulesLink)} →</a></div>` : ''}
 </article>
-<article aria-labelledby="news2" class="lk-panel lk-panel-brown lk-stack">
+</li>`)}
+</ol>
+
+<aside aria-labelledby="theater-title" class="lk-panel lk-panel-brown lk-stack lk-news-theater">
 <p class="lk-tagline-amber">${esc(t.n2Tag)}</p>
-<h2 id="news2" class="lk-h2-news" style="color:#FBF6EC">${esc(t.n2Title)}</h2>
+<h2 id="theater-title" style="color:#FBF6EC">${esc(t.n2Title)}</h2>
 <p style="margin:0;color:#E3D7C4">${esc(t.n2Text)}</p>
 <div><a class="lk-btn lk-btn-light" href="http://theaterontheroof.com/">theaterontheroof.com <span aria-hidden="true">↗</span></a></div>
-</article>
-</div>
-
-<section aria-labelledby="media-title" id="media" class="lk-white-band">
-<div class="lk-wrap lk-section">
-<div class="lk-section-head" style="margin-bottom:28px">
-<div>
-<h2 id="media-title" class="lk-h2">${esc(t.mediaTitle)}</h2>
-<p class="lk-muted" style="margin:8px 0 0">${esc(t.mediaLead)}</p>
-</div>
-<div role="group" aria-label="${esc(t.mediaFilter)}" class="lk-pills lk-js-only" data-filter="media" hidden>
-${map(['all', 'photo', 'video'], (k) => `<button type="button" class="lk-pill" aria-pressed="${k === 'all'}" data-value="${k}">${esc(t.tabs[k])}</button>`)}
-</div>
-</div>
-<ul class="lk-grid lk-grid-260 lk-media" style="gap:20px">
-${map(t.media, (m) => `<li data-key="${m.k}">
-<figure>
-<div role="img" aria-label="${esc(m.alt)}" class="lk-media-ph">
-<span>${m.k === 'video' ? VIDEO_ICON : PHOTO_ICON}<span>${esc(m.ph)}</span></span>
-</div>
-<figcaption>${esc(m.cap)}</figcaption>
-</figure>
-</li>`)}
-</ul>
-</div>
+</aside>
 </section>
 
-<section aria-labelledby="press-title" id="press" class="lk-wrap lk-section">
+<section aria-labelledby="press-title" id="press" class="lk-white-band"><div class="lk-wrap lk-section">
 <h2 id="press-title" class="lk-h2">${esc(t.pressTitle)}</h2>
 <p class="lk-muted" style="margin:8px 0 32px">${esc(t.pressLead)}</p>
 <ol class="lk-press">
@@ -124,6 +115,6 @@ ${map(t.press, (p) => `<li>
 <h3 id="letter-title">${esc(t.letterTitle)}</h3>
 <p>${esc(t.letterText)}</p>
 </aside>
-</section>
+</div></section>
 `;
 }

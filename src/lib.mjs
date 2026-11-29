@@ -35,8 +35,8 @@ const LOGO = `<svg aria-hidden="true" viewBox="0 0 64 64" width="{s}" height="{s
 export const logo = (size, style = '') => LOGO.replace(/\{s\}/g, size).replace('{st}', style);
 
 const HEADER = {
-  ru: { home: 'Лукоморье — на главную', tagline: 'Детский научно-эстетический центр', nav: 'Основное меню', about: 'О центре', aboutCenter: 'О нашем центре', teachers: 'Наши учителя', press: 'О нас пишут', classes: 'Классы', schedule: 'Расписание', rules: 'Правила', media: 'Фото и видео', news: 'Новости', enroll: 'Записаться', menu: 'Меню', langLabel: 'Язык сайта / Site language', skip: 'Перейти к основному содержанию' },
-  en: { home: 'Lukomorie — home', tagline: 'Lukomorie · Children’s Center for Science & the Arts', nav: 'Main menu', about: 'About', aboutCenter: 'About the center', teachers: 'Our teachers', press: 'In the press', classes: 'Classes', schedule: 'Schedule', rules: 'Policies', media: 'Photo & video', news: 'News', enroll: 'Enroll', menu: 'Menu', langLabel: 'Язык сайта / Site language', skip: 'Skip to main content' },
+  ru: { home: 'Лукоморье — на главную', tagline: 'Детский научно-эстетический центр', nav: 'Основное меню', about: 'О центре', aboutCenter: 'О нашем центре', teachers: 'Наши учителя', press: 'О нас пишут', classes: 'Классы', schedule: 'Расписание', rules: 'Правила', news: 'Новости', enroll: 'Записаться', menu: 'Меню', langLabel: 'Язык сайта / Site language', skip: 'Перейти к основному содержанию' },
+  en: { home: 'Lukomorie — home', tagline: 'Lukomorie · Children’s Center for Science & the Arts', nav: 'Main menu', about: 'About', aboutCenter: 'About the center', teachers: 'Our teachers', press: 'In the press', classes: 'Classes', schedule: 'Schedule', rules: 'Policies', news: 'News', enroll: 'Enroll', menu: 'Menu', langLabel: 'Язык сайта / Site language', skip: 'Skip to main content' },
 };
 
 function header(lang, active, P) {
@@ -45,7 +45,6 @@ function header(lang, active, P) {
     { key: 'classes', href: P.to('classes'), label: t.classes },
     { key: 'schedule', href: P.to('schedule'), label: t.schedule },
     { key: 'rules', href: P.to('rules'), label: t.rules },
-    { key: 'media', href: P.to('news', '#media'), label: t.media },
     { key: 'news', href: P.to('news'), label: t.news },
   ];
   const langLink = (code, label) =>
@@ -99,9 +98,9 @@ ${map(items, (i) => `<li><a href="${i.href}" class="lk-nav"${i.key === active ? 
 
 const FOOTER = {
   ru: { contact: 'Контакты', theater: '«Театр на крыше»', theaterText: 'Информация о постановках, афиша и заказ билетов.', director: 'Людмила Старобинец', directorText: 'Директор и творческий руководитель научно-эстетического центра «Лукоморье».', sections: 'Разделы', legal: 'Детский научно-эстетический центр «Лукоморье»',
-    links: [['О центре', 'about'], ['Классы', 'classes'], ['Расписание', 'schedule'], ['Правила', 'rules'], ['Фото и видео', 'news', '#media'], ['Новости', 'news']] },
+    links: [['О центре', 'about'], ['Классы', 'classes'], ['Расписание', 'schedule'], ['Правила', 'rules'], ['Новости', 'news']] },
   en: { contact: 'Contact', theater: 'Theater on the Roof', theaterText: 'Productions, the season poster and ticket orders.', director: 'Lyudmila Starobinets', directorText: 'Director and artistic leader of the Lukomorie Children’s Center for Science & the Arts.', sections: 'Explore', legal: 'Lukomorie Children’s Center for Science & the Arts',
-    links: [['About', 'about'], ['Classes', 'classes'], ['Schedule', 'schedule'], ['Policies', 'rules'], ['Photo & video', 'news', '#media'], ['News', 'news']] },
+    links: [['About', 'about'], ['Classes', 'classes'], ['Schedule', 'schedule'], ['Policies', 'rules'], ['News', 'news']] },
 };
 
 function footer(lang, P) {
