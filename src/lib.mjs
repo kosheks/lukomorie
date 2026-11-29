@@ -15,6 +15,13 @@ export const PAGES = {
   news: 'news.html',
 };
 
+// Content hashes of the CSS and JS, added to their URLs so browsers fetch the new
+// copy after every change instead of a cached old one.
+import { createHash } from 'node:crypto';
+import { readFileSync } from 'node:fs';
+const ASSET_DIR = new URL('./assets/', import.meta.url);
+const VERSIONS = Object.fromEntries(['site.css', 'site.js'].map((f) => [f, createHash('sha256').update(readFileSync(new URL(f, ASSET_DIR))).digest('hex').slice(0, 10)]));
+
 export const ENROLL = 'mailto:lukocenter@gmail.com?subject=Lukomorie%20enrollment%202026-2027';
 
 // Russian pages live at the site root, English pages in /en/.
@@ -22,7 +29,7 @@ export const ENROLL = 'mailto:lukocenter@gmail.com?subject=Lukomorie%20enrollmen
 export function paths(lang, page) {
   return {
     to: (name, hash = '') => PAGES[name] + hash,
-    asset: (file) => (lang === 'en' ? '../assets/' : 'assets/') + file,
+    asset: (file) => (lang === 'en' ? '../assets/' : 'assets/') + file + (VERSIONS[file] ? '?v=' + VERSIONS[file] : ''),
     alt: (lang === 'en' ? '../' : 'en/') + PAGES[page],
   };
 }

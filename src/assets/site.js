@@ -42,6 +42,8 @@
     };
     dropdowns.push(dd);
     btn.addEventListener('click', function () {
+      // In the mobile menu the sub-pages are always shown, so there is nothing to toggle.
+      if (burger && getComputedStyle(burger).display !== 'none') return;
       var open = btn.getAttribute('aria-expanded') !== 'true';
       dropdowns.forEach(function (other) { if (other !== dd) other.set(false); });
       dd.set(open);

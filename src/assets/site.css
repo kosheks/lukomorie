@@ -383,6 +383,12 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--amber); outline
   .lk-dropdown .lk-nav { justify-content: space-between; }
   .lk-submenu { position: static; min-width: 0; box-shadow: none; border: 0; border-left: 3px solid #F1E4CC; border-radius: 0; margin: 2px 0 6px 14px; padding: 0 0 0 8px; background: transparent; }
   .lk-submenu a { font-size: 17px; }
+  /* In the mobile menu every sub-page is always listed under its section:
+     no tap needed to expand, so Оплата sits right under Классы. */
+  .lk-submenu[hidden] { display: flex !important; }
+  .lk-dropdown > .lk-nav { pointer-events: none; cursor: default; }
+  .lk-dropdown > .lk-nav .lk-chev { display: none; }
+  .lk-submenu a[aria-current="page"] { background: #F1E4CC; color: var(--brick-dark); font-weight: 700; }
   .lk-enroll { align-self: flex-start; }
 }
 /* Without JavaScript the hamburger cannot open anything, so hide it */
@@ -397,6 +403,7 @@ html:not(.js) .lk-burger { display: none; }
 }
 
 @media (max-width: 360px) {
+  .lk-btn { padding-inline: 18px; max-width: 100%; overflow-wrap: anywhere; }
   .lk-facts { column-gap: 14px; }
   .lk-facts dd { font-size: 23px; }
   .lk-facts dt { font-size: 14px; }
