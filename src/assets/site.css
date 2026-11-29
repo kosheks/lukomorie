@@ -184,8 +184,8 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--amber); outline
 .lk-facts > div { display: flex; flex-direction: column-reverse; gap: 2px; }
 .lk-facts dt { font-size: 15px; color: #B9C4B5; }
 .lk-facts dd { margin: 0; font-family: var(--font-head); font-weight: 700; font-size: 34px; line-height: 42px; color: var(--amber); }
-.lk-hero-photo { aspect-ratio: 4 / 3; border-radius: 28px; background: var(--forest-2); border: 2px dashed #6E8C7E; display: grid; place-items: center; color: #B9C4B5; font-size: 16px; text-align: center; padding: 24px; }
-.lk-hero-photo > span { display: flex; flex-direction: column; align-items: center; gap: 10px; }
+.lk-hero-director { background: var(--forest-2); border: 1px solid var(--forest-line); border-radius: 28px; padding: clamp(24px, 3.5vw, 40px); color: var(--parchment); }
+.lk-hero-director .lk-director-photo { width: 140px; height: 140px; }
 .lk-stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
 .lk-stats > div { background: var(--forest-2); border: 1px solid var(--forest-line); border-radius: 20px; padding: 22px; }
 .lk-stat-n { margin: 0; font-family: var(--font-head); font-weight: 700; font-size: 34px; line-height: 42px; color: var(--amber); }
@@ -230,7 +230,7 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--amber); outline
 .lk-approach p { margin: 0; color: var(--muted); }
 
 .lk-dates { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
-.lk-dates li { display: grid; grid-template-columns: minmax(120px, 38%) 1fr; gap: 16px; padding: 14px 0; border-top: 1px solid var(--line-2); align-items: baseline; }
+.lk-dates li { display: grid; grid-template-columns: minmax(120px, 260px) 1fr; gap: 16px; padding: 14px 0; border-top: 1px solid var(--line-2); align-items: baseline; }
 .lk-dates time { font-weight: 700; color: var(--ink); }
 .lk-dates span { color: var(--ink-2); }
 

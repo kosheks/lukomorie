@@ -12,7 +12,6 @@ export const dict = {
     cta1: 'Записаться на 2026–2027 год',
     cta2: 'Наши классы',
     facts: [{ n: '1996', l: 'год основания' }, { n: '2,5–18', l: 'возраст учеников' }, { n: '14', l: 'лет обучения в программе' }],
-    heroPhoto: 'Место для фото', heroPhotoAlt: 'Место для фото: дети на занятии в «Лукоморье»',
     newsLabel: 'Объявление',
     newsTitle: 'Идёт запись на 2026–2027 учебный год.',
     newsText: 'Напишите нам — поможем подобрать группу по возрасту и уровню.',
@@ -67,7 +66,6 @@ export const dict = {
     cta1: 'Enroll for 2026–2027',
     cta2: 'Our classes',
     facts: [{ n: '1996', l: 'founded' }, { n: '2.5–18', l: 'student ages' }, { n: '14', l: 'years of curriculum' }],
-    heroPhoto: 'Photo placeholder', heroPhotoAlt: 'Photo placeholder: children in a Lukomorie class',
     newsLabel: 'Announcement',
     newsTitle: 'Enrollment for the 2026–2027 school year is open.',
     newsText: 'Email us and we’ll help you find the right group for your child’s age and level.',
@@ -148,12 +146,17 @@ export function render(t, lang, P) {
 ${map(t.facts, (f) => `<div><dt>${esc(f.l)}</dt><dd>${esc(f.n)}</dd></div>`)}
 </dl>
 </div>
-<div role="img" aria-label="${esc(t.heroPhotoAlt)}" class="lk-hero-photo">
-<span>
-<svg aria-hidden="true" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"></rect><circle cx="9" cy="10" r="2"></circle><path d="M21 16l-5-5-8 8"></path></svg>
-<span>${esc(t.heroPhoto)}</span>
-</span>
+<section aria-labelledby="director-title" class="lk-director lk-hero-director">
+<div class="lk-director-head">
+<img src="${P.asset('team/lyudmila-starobinets.jpg')}" alt="${esc(t.dirName)}" width="140" height="140" class="lk-director-photo lk-director-img">
+<div>
+<p class="lk-eyebrow lk-eyebrow-amber">${esc(t.dirEyebrow)}</p>
+<h2 id="director-title" class="lk-h2-sm" style="color:#FBF6EC;margin-top:6px">${esc(t.dirName)}</h2>
 </div>
+</div>
+<p style="margin:0;color:#D7DDD2">${esc(t.dirBio)}</p>
+<a href="${P.to('about', '#teachers')}" class="lk-more" style="color:#F2A93B">${esc(t.dirLink)} →</a>
+</section>
 </div>
 </section>
 
@@ -200,25 +203,14 @@ ${map(t.approach, (a) => `<li>
 </div>
 </section>
 
-<div class="lk-wrap lk-section lk-grid lk-grid-460">
-<section aria-labelledby="dates-title" class="lk-panel">
+<div class="lk-wrap lk-section">
+<section aria-labelledby="dates-title" class="lk-panel lk-dates-panel">
 <h2 id="dates-title" class="lk-h2-sm">${esc(t.datesTitle)}</h2>
 <p class="lk-small-muted" style="margin:8px 0 24px">${esc(t.datesLead)}</p>
 <ol class="lk-dates">
 ${map(t.dates, (d) => `<li><time datetime="${d.iso}">${esc(d.d)}</time><span>${esc(d.l)}</span></li>`)}
 </ol>
 <a href="${P.to('about', '#calendar')}" class="lk-more" style="margin-top:12px">${esc(t.datesAll)} →</a>
-</section>
-<section aria-labelledby="director-title" class="lk-panel lk-panel-dark lk-director">
-<div class="lk-director-head">
-<img src="${P.asset('team/lyudmila-starobinets.jpg')}" alt="${esc(t.dirName)}" width="112" height="112" class="lk-director-photo lk-director-img">
-<div>
-<p class="lk-eyebrow lk-eyebrow-amber">${esc(t.dirEyebrow)}</p>
-<h2 id="director-title" class="lk-h2-sm" style="color:#FBF6EC;margin-top:6px">${esc(t.dirName)}</h2>
-</div>
-</div>
-<p style="margin:0;color:#D7DDD2">${esc(t.dirBio)}</p>
-<a href="${P.to('about', '#teachers')}" class="lk-more" style="color:#F2A93B">${esc(t.dirLink)} →</a>
 </section>
 </div>
 
