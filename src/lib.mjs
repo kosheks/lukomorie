@@ -73,7 +73,7 @@ ${langLink('en', 'English')}
 <span class="lk-tagline">${esc(t.tagline)}</span>
 </a>
 <button type="button" class="lk-burger" aria-expanded="false" aria-controls="lk-navpanel">
-<svg aria-hidden="true" class="lk-icon-open" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"></path></svg>
+<svg aria-hidden="true" class="lk-icon-open" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"></path></svg>
 <svg aria-hidden="true" class="lk-icon-close" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"></path></svg>
 <span>${esc(t.menu)}</span>
 </button>
