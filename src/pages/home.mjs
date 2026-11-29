@@ -108,19 +108,35 @@ const ICONS = [
   { bg: '#E3E9F2', svg: '<svg aria-hidden="true" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#2D4A73" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="4.5" r="2"></circle><path d="M12 7v7"></path><path d="M8 10l4-1 4 1"></path><path d="M12 14l-3 7"></path><path d="M12 14l3 7"></path></svg>' },
 ];
 
+// Background oak leaves in the first section: each grows slowly, then fades out, on its own
+// timing (see .lk-leaf in site.css). x/y are % of the section, size in px, r = rotation,
+// o = peak opacity, d = cycle length in s, delay = negative offset so they start mid-cycle.
+const LEAF_PATH = 'M20 4Q31 6 27 13Q36 17 28 24Q38 30 28 36Q36 42 27 47Q28 53 21 53V62H19V53Q12 53 13 47Q4 42 12 36Q2 30 12 24Q4 17 13 13Q9 6 20 4Z';
+const LEAVES = [
+  { x: 3, y: 12, size: 70, r: -24, o: 0.12, d: 34, delay: -4, c: '#8FD46A' },
+  { x: 14, y: 70, size: 34, r: 18, o: 0.10, d: 28, delay: -17, c: '#6FAE52' },
+  { x: 27, y: 4, size: 26, r: 40, o: 0.09, d: 31, delay: -9, c: '#8FD46A' },
+  { x: 40, y: 82, size: 56, r: -40, o: 0.08, d: 42, delay: -25, c: '#6FAE52' },
+  { x: 48, y: 20, size: 22, r: 12, o: 0.07, d: 26, delay: -2, c: '#8FD46A' },
+  { x: 55, y: 58, size: 40, r: 64, o: 0.07, d: 38, delay: -30, c: '#8FD46A' },
+  { x: 66, y: 6, size: 48, r: -12, o: 0.11, d: 36, delay: -13, c: '#6FAE52' },
+  { x: 78, y: 74, size: 84, r: 28, o: 0.10, d: 46, delay: -6, c: '#8FD46A' },
+  { x: 88, y: 30, size: 30, r: -52, o: 0.12, d: 29, delay: -21, c: '#6FAE52' },
+  { x: 94, y: 4, size: 58, r: 8, o: 0.13, d: 40, delay: -33, c: '#8FD46A' },
+  { x: 8, y: 42, size: 20, r: 70, o: 0.08, d: 24, delay: -11, c: '#8FD46A' },
+  { x: 70, y: 44, size: 24, r: -30, o: 0.06, d: 33, delay: -19, c: '#6FAE52' },
+];
+const leaves = () => `<div class="lk-leaves" aria-hidden="true">
+${map(LEAVES, (l) => `<svg class="lk-leaf" viewBox="0 0 40 64" width="${l.size}" height="${Math.round(l.size * 1.6)}" style="left:${l.x}%;top:${l.y}%;--r:${l.r}deg;--o:${l.o};animation-duration:${l.d}s;animation-delay:${l.delay}s"><path d="${LEAF_PATH}" fill="${l.c}"></path><path d="M20 9V52" stroke="#10241D" stroke-width="1.2" stroke-linecap="round" opacity=".6"></path></svg>`)}
+</div>`;
+
 export function render(t, lang, P) {
   return `
 <section aria-labelledby="hero-title" class="lk-hero">
 <svg aria-hidden="true" viewBox="0 0 1440 640" preserveAspectRatio="xMidYMid slice" class="lk-hero-bg">
-<circle cx="90" cy="120" r="3" fill="#8FD46A" opacity=".7"></circle>
-<circle cx="210" cy="520" r="2.5" fill="#8FD46A" opacity=".55"></circle>
-<circle cx="640" cy="80" r="2" fill="#8FD46A" opacity=".5"></circle>
-<circle cx="760" cy="580" r="3" fill="#8FD46A" opacity=".6"></circle>
-<circle cx="1360" cy="140" r="2.5" fill="#8FD46A" opacity=".6"></circle>
-<circle cx="1300" cy="560" r="2" fill="#8FD46A" opacity=".45"></circle>
-<circle cx="980" cy="40" r="2" fill="#8FD46A" opacity=".5"></circle>
 <path d="M0 600 C 300 560 520 640 820 600 S 1260 560 1440 600 V 640 H 0 Z" fill="#0B1A15"></path>
 </svg>
+${leaves()}
 <div class="lk-wrap lk-hero-grid lk-hero-home">
 <div>
 <h1 id="hero-title" class="lk-hero-title">${esc(t.h1)}</h1>

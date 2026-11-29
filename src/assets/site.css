@@ -177,6 +177,16 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--amber); outline
 /* Hero (home + about) */
 .lk-hero { background: var(--forest); color: var(--parchment); position: relative; overflow: hidden; }
 .lk-hero-bg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+/* Oak leaves that slowly grow in and fade out behind the first section */
+.lk-leaves { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+.lk-leaf { position: absolute; display: block; transform-origin: 50% 85%; opacity: var(--o); transform: rotate(var(--r)) scale(1);
+  animation-name: lk-leaf-grow; animation-timing-function: ease-in-out; animation-iteration-count: infinite; will-change: transform, opacity; }
+@keyframes lk-leaf-grow {
+  0%   { opacity: 0; transform: rotate(var(--r)) scale(.25); }
+  20%  { opacity: var(--o); }
+  70%  { opacity: var(--o); transform: rotate(calc(var(--r) + 6deg)) scale(1); }
+  100% { opacity: 0; transform: rotate(calc(var(--r) + 8deg)) scale(1.06); }
+}
 .lk-hero-grid { position: relative; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 440px), 1fr)); gap: 56px; align-items: center; padding-block: clamp(56px, 8vw, 112px); }
 /* Home: founder card starts level with the H1 */
 .lk-hero-home { align-items: start; grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr)); gap: 48px; }
