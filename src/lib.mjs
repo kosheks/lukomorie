@@ -1,0 +1,179 @@
+// Shared helpers, page shell, header and footer.
+
+export const esc = (s) =>
+  String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+
+export const map = (list, fn) => list.map(fn).join('\n');
+
+export const PAGES = {
+  home: 'index.html',
+  classes: 'classes.html',
+  about: 'about.html',
+  rules: 'rules.html',
+  news: 'news.html',
+};
+
+export const ENROLL = 'mailto:lukocenter@gmail.com?subject=Lukomorie%20enrollment%202026-2027';
+
+// Russian pages live at the site root, English pages in /en/.
+// Pages in the same language share a folder, so links between them are plain file names.
+export function paths(lang, page) {
+  return {
+    to: (name, hash = '') => PAGES[name] + hash,
+    asset: (file) => (lang === 'en' ? '../assets/' : 'assets/') + file,
+    alt: (lang === 'en' ? '../' : 'en/') + PAGES[page],
+  };
+}
+
+const LOGO = `<svg aria-hidden="true" viewBox="0 0 64 64" width="{s}" height="{s}" fill="none" style="{st}">
+<circle cx="32" cy="22" r="17" fill="#2F5D3A"></circle><circle cx="18" cy="27" r="11" fill="#3B7048"></circle><circle cx="46" cy="27" r="11" fill="#3B7048"></circle>
+<path d="M29 38h6l2.5 19h-11z" fill="#6B4423"></path>
+<path d="M13 32c7 7 31 7 38 0" stroke="#D9A21B" stroke-width="2.5" stroke-dasharray="3 2.5" stroke-linecap="round"></path>
+<path d="M8 58h48" stroke="#6B4423" stroke-width="3" stroke-linecap="round"></path>
+</svg>`;
+export const logo = (size, style = '') => LOGO.replace(/\{s\}/g, size).replace('{st}', style);
+
+const HEADER = {
+  ru: { home: 'Лукоморье — на главную', tagline: 'Детский научно-эстетический центр', nav: 'Основное меню', about: 'О центре', aboutCenter: 'О нашем центре', teachers: 'Наши учителя', press: 'О нас пишут', classes: 'Классы', schedule: 'Расписание', rules: 'Правила', media: 'Фото и видео', news: 'Новости', enroll: 'Записаться', langLabel: 'Язык сайта / Site language', skip: 'Перейти к основному содержанию' },
+  en: { home: 'Lukomorie — home', tagline: 'Lukomorie · Children’s Center for Science & the Arts', nav: 'Main menu', about: 'About', aboutCenter: 'About the center', teachers: 'Our teachers', press: 'In the press', classes: 'Classes', schedule: 'Schedule', rules: 'Policies', media: 'Photo & video', news: 'News', enroll: 'Enroll', langLabel: 'Язык сайта / Site language', skip: 'Skip to main content' },
+};
+
+function header(lang, active, P) {
+  const t = HEADER[lang];
+  const items = [
+    { key: 'classes', href: P.to('classes'), label: t.classes },
+    { key: 'schedule', href: P.to('classes', '#schedule'), label: t.schedule },
+    { key: 'rules', href: P.to('rules'), label: t.rules },
+    { key: 'media', href: P.to('news', '#media'), label: t.media },
+    { key: 'news', href: P.to('news'), label: t.news },
+  ];
+  const langLink = (code, label) =>
+    code === lang
+      ? `<a class="lk-lang" lang="${code}" hreflang="${code}" href="${PAGES[active] || PAGES.home}" aria-current="true">${label}</a>`
+      : `<a class="lk-lang" lang="${code}" hreflang="${code}" href="${P.alt}">${label}</a>`;
+  return `<a href="#main" class="lk-skip">${esc(t.skip)}</a>
+<header class="lk-header">
+<div class="lk-topbar">
+<div class="lk-wrap lk-topbar-in">
+<p class="lk-topbar-contacts">
+<span>50 Kearney Road, Needham, MA 02494</span>
+<a href="tel:+17814444300">781-444-4300</a>
+<a href="mailto:lukocenter@gmail.com">lukocenter@gmail.com</a>
+</p>
+<nav aria-label="${esc(t.langLabel)}" class="lk-langs">
+${langLink('ru', 'Русский')}
+${langLink('en', 'English')}
+</nav>
+</div>
+</div>
+<div class="lk-wrap lk-header-main">
+<a href="${P.to('home')}" aria-label="${esc(t.home)}" class="lk-brand">
+${logo(56)}
+<span class="lk-brand-text">
+<span lang="ru" class="lk-wordmark">Лукоморье</span>
+<span class="lk-tagline">${esc(t.tagline)}</span>
+</span>
+</a>
+<nav aria-label="${esc(t.nav)}">
+<ul class="lk-menu">
+<li class="lk-dropdown">
+<button type="button" class="lk-nav" aria-expanded="false" aria-controls="lk-about-menu"${active === 'about' ? ' data-current' : ''}>${esc(t.about)}<svg aria-hidden="true" class="lk-chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"></path></svg></button>
+<ul id="lk-about-menu" class="lk-submenu" hidden>
+<li><a href="${P.to('about')}">${esc(t.aboutCenter)}</a></li>
+<li><a href="${P.to('about', '#teachers')}">${esc(t.teachers)}</a></li>
+<li><a href="${P.to('news', '#press')}">${esc(t.press)}</a></li>
+</ul>
+</li>
+${map(items, (i) => `<li><a href="${i.href}" class="lk-nav"${i.key === active ? ' aria-current="page"' : ''}>${esc(i.label)}</a></li>`)}
+</ul>
+</nav>
+<a href="${ENROLL}" class="lk-enroll">${esc(t.enroll)}</a>
+</div>
+</header>`;
+}
+
+const FOOTER = {
+  ru: { contact: 'Контакты', theater: '«Театр на крыше»', theaterText: 'Информация о постановках, афиша и заказ билетов.', director: 'Людмила Старобинец', directorText: 'Директор и творческий руководитель научно-эстетического центра «Лукоморье».', sections: 'Разделы', legal: 'Детский научно-эстетический центр «Лукоморье»',
+    links: [['О центре', 'about'], ['Классы', 'classes'], ['Расписание', 'classes', '#schedule'], ['Правила', 'rules'], ['Фото и видео', 'news', '#media'], ['Новости', 'news']] },
+  en: { contact: 'Contact', theater: 'Theater on the Roof', theaterText: 'Productions, the season poster and ticket orders.', director: 'Lyudmila Starobinets', directorText: 'Director and artistic leader of the Lukomorie Children’s Center for Science & the Arts.', sections: 'Explore', legal: 'Lukomorie Children’s Center for Science & the Arts',
+    links: [['About', 'about'], ['Classes', 'classes'], ['Schedule', 'classes', '#schedule'], ['Policies', 'rules'], ['Photo & video', 'news', '#media'], ['News', 'news']] },
+};
+
+function footer(lang, P) {
+  const t = FOOTER[lang];
+  return `<footer class="lk-footer">
+<div class="lk-wrap lk-footer-grid">
+<section aria-labelledby="ft-contact">
+<h2 id="ft-contact">${esc(t.contact)}</h2>
+<address>
+<span>50 Kearney Road</span><span>Needham, MA 02494</span>
+<a href="tel:+17814444300">781-444-4300</a>
+<a href="mailto:lukocenter@gmail.com">lukocenter@gmail.com</a>
+</address>
+</section>
+<section aria-labelledby="ft-theater">
+<h2 id="ft-theater">${esc(t.theater)}</h2>
+<p>${esc(t.theaterText)}</p>
+<a href="http://theaterontheroof.com/" class="lk-tall">theaterontheroof.com <span aria-hidden="true">&#160;↗</span></a>
+</section>
+<section aria-labelledby="ft-director">
+<h2 id="ft-director">${esc(t.director)}</h2>
+<p>${esc(t.directorText)}</p>
+</section>
+<nav aria-labelledby="ft-nav">
+<h2 id="ft-nav">${esc(t.sections)}</h2>
+<ul class="lk-footer-links">
+${map(t.links, ([label, page, hash]) => `<li><a href="${P.to(page, hash)}">${esc(label)}</a></li>`)}
+</ul>
+</nav>
+</div>
+<div class="lk-footer-bottom">
+<div class="lk-wrap lk-footer-bottom-in">
+<p>© 1996–2026 ${esc(t.legal)}</p>
+<p lang="ru" class="lk-footer-mark">Лукоморье</p>
+</div>
+</div>
+</footer>`;
+}
+
+export function layout({ lang, page, title, description, body }) {
+  const P = paths(lang, page);
+  const ruHref = lang === 'ru' ? PAGES[page] : '../' + PAGES[page];
+  const enHref = lang === 'en' ? PAGES[page] : 'en/' + PAGES[page];
+  return `<!doctype html>
+<html lang="${lang}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${esc(title)}</title>
+<meta name="description" content="${esc(description)}">
+<link rel="alternate" hreflang="ru" href="${ruHref}">
+<link rel="alternate" hreflang="en" href="${enHref}">
+<link rel="icon" href="${P.asset('favicon.svg')}" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&amp;family=Kurale&amp;family=Ruslan+Display&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="${P.asset('site.css')}">
+<script src="${P.asset('site.js')}" defer></script>
+</head>
+<body>
+${header(lang, page, P)}
+<main id="main">
+${body(P)}
+</main>
+${footer(lang, P)}
+</body>
+</html>
+`;
+}
+
+// Shared hero for inner pages: breadcrumb, title and optional lead.
+export function pageHead({ crumbLabel, home, title, lead }, P) {
+  return `<section aria-labelledby="page-title" class="lk-pagehead">
+<div class="lk-wrap">
+<nav aria-label="${esc(crumbLabel)}" class="lk-crumbs"><a href="${P.to('home')}">${esc(home)}</a> <span aria-hidden="true">/</span> <span aria-current="page">${esc(title)}</span></nav>
+<h1 id="page-title">${esc(title)}</h1>
+${lead ? `<p class="lk-lead">${esc(lead)}</p>` : ''}
+</div>
+</section>`;
+}
