@@ -136,8 +136,7 @@ export function render(t, lang, P) {
 <h1 id="hero-title" class="lk-hero-title">${esc(t.h1)}</h1>
 <p class="lk-hero-lead">${esc(t.lead)}</p>
 <div class="lk-actions">
-<a class="lk-btn" href="${ENROLL}">${esc(t.cta1)}</a>
-<a class="lk-btn lk-btn-light" href="${P.to('classes')}">${esc(t.cta2)}</a>
+<a class="lk-btn" href="${P.to('classes')}">${esc(t.cta2)}</a>
 </div>
 <dl class="lk-facts">
 ${map(t.facts, (f) => `<div><dt>${esc(f.l)}</dt><dd>${esc(f.n)}</dd></div>`)}
