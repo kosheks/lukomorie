@@ -50,7 +50,7 @@ every push to `main`. To turn it on, open the repository's **Settings → Pages*
 
 ## Interactivity
 
-`assets/site.js` adds the mobile menu (the nav collapses behind a hamburger button below 1024px), the About dropdown, the schedule day filter, the photo/video
+`assets/site.js` adds the mobile menu (the nav collapses behind a hamburger button below 900px), the About dropdown, the schedule day filter, the photo/video
 filter and the policies accordion. Without JavaScript every page still shows all of
 its content: the full schedule, all media and every policy expanded.
 
