@@ -19,16 +19,16 @@ export const dict = {
   },
   en: {
     metaTitle: 'About the center — Lukomorie',
-    metaDesc: 'Lukomorie’s story and what makes the center special.',
+    metaDesc: 'How Lukomorie began in 1996, and the center in numbers.',
     crumbLabel: 'Breadcrumb', home: 'Home',
-    teachLinkTitle: 'Our teachers', teachLinkText: 'Meet the Lukomorie team — with photos and the subjects they teach.',
+    teachLinkTitle: 'Our teachers', teachLinkText: 'Photos of the Lukomorie team and the subjects each teacher covers.',
     title: 'About the center',
-    lead: 'Lukomorie Children’s Center for Science & the Arts is where Russian language, literature, math and theater come together in one living school.',
+    lead: 'Lukomorie Children’s Center for Science & the Arts teaches children Russian language, literature, math and theater.',
     stats: [{ n: '1996', l: 'founded' }, { n: '6', l: 'teachers & staff' }, { n: '4', l: 'programs' }, { n: '2', l: 'concerts a year' }],
     histTitle: 'Our story',
     hist: [
-      'In 1996 Lyudmila Starobinets — an actress, reciter and TV host — opened a class in Russian language, literature and the fundamentals of performance for Russian-speaking children in Boston. That class grew into the Lukomorie Children’s Center for Science & the Arts.',
-      'Since then the center has graduated generation after generation of students. Our graduates speak, read and write Russian correctly, know Russian literature, math and logic well — and are at home on a stage.',
+      'In 1996 Lyudmila Starobinets, an actress, reciter and TV host, opened a class in Russian language, literature and the fundamentals of performance for Russian-speaking children in Boston. That class grew into the Lukomorie Children’s Center for Science & the Arts.',
+      'Since then the center has graduated generation after generation of students. Our graduates speak, read and write Russian correctly, know Russian literature, math and logic well, and are at home on a stage.',
     ],
   },
 };
