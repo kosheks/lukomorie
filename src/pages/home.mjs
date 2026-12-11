@@ -19,10 +19,10 @@ export const dict = {
     progLead: 'Занятия в небольших группах по возрасту — от малышей до выпускников.',
     progAll: 'Все классы',
     progs: [
-      { h: 'Русский язык, литература и театр', a: '3–18 лет · 14 лет обучения', d: 'Чтение, письмо, грамматика и речь — через литературу, игру и сценическое мастерство. Со второго года — ежегодный концерт.', m: 'Пн–Сб · 1 ч 15 мин или 1 ч 30 мин' },
-      { h: 'Рисование и лепка', a: 'Все возрасты', d: 'Рисунок, живопись и лепка в небольшой группе под руководством художника.', m: 'Суббота · Элина Старобинец' },
-      { h: '«Егоза»', a: 'Малыши 2,5–4 года', d: 'Программа комплексного развития для самых маленьких: первый шаг в «Лукоморье».', m: 'Воскресенье, 10:00 · Наталья Щукина' },
-      { h: 'Техника Александера', a: 'с Анной Толстой', d: 'Метод осознанного движения, осанки и свободы тела.', m: 'Расписание — по запросу' },
+      { h: 'Русский язык, литература и театр', a: '3–18 лет · 14 лет обучения', d: 'Чтение, письмо, грамматика и речь — через литературу, игру и сценическое мастерство. Со второго года — ежегодный концерт.' },
+      { h: 'Рисование и лепка', a: 'Все возрасты', d: 'Рисунок, живопись и лепка в небольшой группе под руководством художника.' },
+      { h: '«Егоза»', a: 'Малыши 2,5–4 года', d: 'Программа комплексного развития для самых маленьких: первый шаг в «Лукоморье».' },
+      { h: 'Техника Александера', a: 'с Анной Толстой', d: 'Метод осознанного движения, осанки и свободы тела.' },
     ],
     apTitle: 'Как мы учим',
     apLead: 'Выпускники «Лукоморья» говорят, читают и пишут грамотно, хорошо знают русскую литературу, математику и логику.',
@@ -67,10 +67,10 @@ export const dict = {
     progLead: 'Small, age-based groups, from toddlers to graduating seniors.',
     progAll: 'All classes',
     progs: [
-      { h: 'Russian Language, Literature & Theater', a: 'Ages 3–18 · 14-year curriculum', d: 'Reading, writing, grammar and speech, taught through literature, play and stagecraft. An annual concert from the second year on.', m: 'Mon–Sat · 75 or 90 minutes' },
-      { h: 'Drawing & Clay Modeling', a: 'All ages', d: 'Drawing, painting and sculpting in clay in a small group led by an artist.', m: 'Saturdays · Elina Starobinets' },
-      { h: '“Egoza”', a: 'Toddlers 2.5–4', d: 'A whole-child development program and our youngest students’ first class at Lukomorie.', m: 'Sundays, 10:00 am · Natalia Shchukina' },
-      { h: 'Alexander Technique', a: 'with Anna Tolstaya', d: 'A method for mindful movement, posture and ease in the body.', m: 'Schedule on request' },
+      { h: 'Russian Language, Literature & Theater', a: 'Ages 3–18 · 14-year curriculum', d: 'Reading, writing, grammar and speech, taught through literature, play and stagecraft. An annual concert from the second year on.' },
+      { h: 'Drawing & Clay Modeling', a: 'All ages', d: 'Drawing, painting and sculpting in clay in a small group led by an artist.' },
+      { h: '“Egoza”', a: 'Toddlers 2.5–4', d: 'A whole-child development program and our youngest students’ first class at Lukomorie.' },
+      { h: 'Alexander Technique', a: 'with Anna Tolstaya', d: 'A method for mindful movement, posture and ease in the body.' },
     ],
     apTitle: 'How we teach',
     apLead: 'Lukomorie graduates speak, read and write Russian correctly and know Russian literature, math and logic well.',
@@ -186,7 +186,6 @@ ${map(t.progs, (p, i) => `<li class="lk-card lk-prog">
 <h3>${esc(p.h)}</h3>
 <p class="lk-prog-ages">${esc(p.a)}</p>
 <p class="lk-prog-desc">${esc(p.d)}</p>
-<p class="lk-prog-meta">${esc(p.m)}</p>
 </li>`)}
 </ul>
 </section>
