@@ -27,10 +27,10 @@ export const dict = {
     apTitle: 'Как мы учим',
     apLead: 'Выпускники «Лукоморья» говорят, читают и пишут грамотно, хорошо знают русскую литературу, математику и логику.',
     approach: [
-      { n: '01', h: 'Детское сообщество', d: 'Создаём дружный коллектив и бережём индивидуальность каждого ребёнка.' },
-      { n: '02', h: 'Мышление и творчество', d: 'Развиваем внимание, память, воображение, фантазию и инициативу.' },
-      { n: '03', h: 'Движение и игра', d: 'Ролевые и словесные игры, движение и сцена — язык живёт в действии.' },
-      { n: '04', h: 'Опыт и эксперимент', d: 'Практические опыты, через которые знание становится своим.' },
+      { h: 'Детское сообщество', d: 'Создаём дружный коллектив и бережём индивидуальность каждого ребёнка.' },
+      { h: 'Мышление и творчество', d: 'Развиваем внимание, память, воображение, фантазию и инициативу.' },
+      { h: 'Движение и игра', d: 'Ролевые и словесные игры, движение и сцена — язык живёт в действии.' },
+      { h: 'Опыт и эксперимент', d: 'Практические опыты, через которые знание становится своим.' },
     ],
     datesTitle: 'Ближайшие даты',
     datesLead: 'Учебный год 2026–2027',
@@ -75,10 +75,10 @@ export const dict = {
     apTitle: 'How we teach',
     apLead: 'Lukomorie graduates speak, read and write Russian correctly and know Russian literature, math and logic well.',
     approach: [
-      { n: '01', h: 'A children’s community', d: 'We build a close-knit group while nurturing each child’s individuality.' },
-      { n: '02', h: 'Thinking & creativity', d: 'We develop attention, memory, imagination, creativity and initiative.' },
-      { n: '03', h: 'Movement & play', d: 'Children use the language in role-play, word games, movement and on stage.' },
-      { n: '04', h: 'Hands-on discovery', d: 'Children learn through practical experiments.' },
+      { h: 'A children’s community', d: 'We build a close-knit group while nurturing each child’s individuality.' },
+      { h: 'Thinking & creativity', d: 'We develop attention, memory, imagination, creativity and initiative.' },
+      { h: 'Movement & play', d: 'Children use the language in role-play, word games, movement and on stage.' },
+      { h: 'Hands-on discovery', d: 'Children learn through practical experiments.' },
     ],
     datesTitle: 'Upcoming dates',
     datesLead: '2026–2027 school year',
@@ -105,7 +105,7 @@ const ICONS = [
   { bg: '#FBE3D6', svg: '<svg aria-hidden="true" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#B83A12" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 5h7a3 3 0 0 1 3 3v12a2 2 0 0 0-2-2H2z"></path><path d="M22 5h-7a3 3 0 0 0-3 3v12a2 2 0 0 1 2-2h8z"></path></svg>' },
   { bg: '#E4EEDD', svg: '<svg aria-hidden="true" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#2F5D3A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.7-.8 1.7-1.7 0-.5-.2-.9-.5-1.2-.3-.3-.5-.7-.5-1.2 0-.9.8-1.7 1.7-1.7H16a5 5 0 0 0 5-5c0-4-4-7.2-9-7.2z"></path><circle cx="7.5" cy="11" r="1.2"></circle><circle cx="10.5" cy="7" r="1.2"></circle><circle cx="15" cy="7.5" r="1.2"></circle></svg>' },
   { bg: '#FCEBCB', svg: '<svg aria-hidden="true" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#8A5A0B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v3"></path><path d="M5 11c0-2.8 3.1-5 7-5s7 2.2 7 5-3.1 6-7 10c-3.9-4-7-7.2-7-10z"></path><path d="M5 11h14"></path></svg>' },
-  { bg: '#E3E9F2', svg: '<svg aria-hidden="true" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#2D4A73" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="4.5" r="2"></circle><path d="M12 7v7"></path><path d="M8 10l4-1 4 1"></path><path d="M12 14l-3 7"></path><path d="M12 14l3 7"></path></svg>' },
+  { bg: '#F3EAD8', svg: '<svg aria-hidden="true" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#10241D" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="4.5" r="2"></circle><path d="M12 7v7"></path><path d="M8 10l4-1 4 1"></path><path d="M12 14l-3 7"></path><path d="M12 14l3 7"></path></svg>' },
 ];
 
 // Background oak leaves in the first section: each grows slowly, then fades out, on its own
@@ -181,7 +181,7 @@ ${map(t.facts, (f) => `<div><dt>${esc(f.l)}</dt><dd>${esc(f.n)}</dd></div>`)}
 <a href="${P.to('classes')}" class="lk-more">${esc(t.progAll)} →</a>
 </div>
 <ul class="lk-grid lk-grid-250">
-${map(t.progs, (p, i) => `<li class="lk-card lk-prog">
+${map(t.progs, (p, i) => `<li class="lk-prog">
 <span class="lk-prog-icon" style="background:${ICONS[i].bg}">${ICONS[i].svg}</span>
 <h3>${esc(p.h)}</h3>
 <p class="lk-prog-ages">${esc(p.a)}</p>
@@ -196,7 +196,7 @@ ${map(t.progs, (p, i) => `<li class="lk-card lk-prog">
 <p class="lk-muted" style="margin:14px 0 44px;max-width:720px">${esc(t.apLead)}</p>
 <ol class="lk-grid lk-grid-240 lk-approach">
 ${map(t.approach, (a) => `<li>
-<span aria-hidden="true" class="lk-approach-n">${esc(a.n)}</span>
+<svg aria-hidden="true" class="lk-approach-leaf" viewBox="0 0 40 64" width="26" height="42"><path d="${LEAF_PATH}"></path><path d="M20 9V52" class="lk-approach-vein"></path></svg>
 <h3>${esc(a.h)}</h3>
 <p>${esc(a.d)}</p>
 </li>`)}
