@@ -5,6 +5,9 @@ Website for the Lukomorie Children's Center for Science & the Arts
 
 A plain static site in Russian and English. It has no dependencies and needs only Node to build.
 
+Picking the project up? Start with [`HANDOFF.md`](HANDOFF.md): current state, GitHub settings,
+open questions and how changes were checked.
+
 ## Structure
 
 ```
@@ -61,7 +64,7 @@ its content: the full schedule and every policy expanded.
 
 - A real photo for the home page hero (placeholders are marked with dashed borders)
 - A photo of Лена Драйс (the old site had none); a sharper photo of Наталья Щукина would also help
+- Confirm the "Other group classes" price ($30 / $35); it is not in the 2026/2027 price sheet
 
 Teacher portraits live in `src/assets/team/` (320×320 JPEGs, cropped from the photos on the old
 lukomorieschool.com staff page).
-- Confirm the "Other group classes" price ($30 vs $40: the current site lists both)
